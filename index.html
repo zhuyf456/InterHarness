@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0b0d">
+<title>InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation</title>
+<meta name="description" content="InterHarness is a simulation harness in which a coding agent writes each humanoid loco-manipulation task as a program over a growing library of reusable skills, synthesizing whole-body dexterous data on the robot's own body without a human demonstration. Executable checks, extended by every critique of a rendered rollout, keep only the sequences that pass. Tech Report 2026.">
+<meta name="author" content="Yufei Zhu, Runyi Yu, Yinhuai Wang, Xingyu Chen, Tao Huang, Mengyang Li, Yushi Du, Qifeng Chen, Ruoli Dai, Yuexin Ma, Lei Han">
+<link rel="icon" href="media/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="method.css">
+<link rel="stylesheet" href="harness-flow.css">
+<link rel="stylesheet" href="code.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/", "@sparkjsdev/spark": "./vendor/spark/spark.module.min.js" } }</script>
+<!-- the first screen's 3D scene: fetched alongside the page, so nothing waits for the script that asks for it -->
+<link rel="modulepreload" href="stack.js">
+<link rel="modulepreload" href="palette.js">
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="modulepreload" href="vendor/three/three.core.min.js">
+<link rel="modulepreload" href="vendor/spark/spark.module.min.js">
+<link rel="modulepreload" href="vendor/three/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="vendor/three/addons/libs/meshopt_decoder.module.js">
+<link rel="preload" href="media/hero/scene.glb" as="fetch" crossorigin>
+<link rel="preload" href="media/hero/room.spz" as="fetch" crossorigin>
+<link rel="preload" href="media/hero/scene.json" as="fetch" crossorigin>
+</head>
+<body>
+
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<!-- fixed top navigation bar, in the manner of DexScale's header -->
+<header class="site-header">
+  <a class="nav-brand" href="#top" aria-label="InterHarness — back to top"><b>Inter</b>Harness</a>
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a href="#stack">Stack</a>
+    <a href="#overview">Abstract</a>
+    <a href="#harness">Harness</a>
+    <a href="#synth">Method</a>
+    <a href="#results">Gallery</a>
+    <a href="#ego">Egocentric</a>
+    <a href="#datamap">Data map</a>
+  </nav>
+  <div class="header-actions">
+    <a class="nav-cta" href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+  <a href="#stack">Stack</a>
+  <a href="#overview">Abstract</a>
+  <a href="#harness">Harness</a>
+  <a href="#synth">Method</a>
+  <a href="#results">Gallery</a>
+  <a href="#ego">Egocentric</a>
+  <a href="#datamap">Data map</a>
+</nav>
+
+<!-- the first screen (hero.js): a 3D scene that plays like a video. It opens with the scene over the whole screen
+     behind the title; a slight scroll and the title leaves, the scene flies into its slot on the left of .dock, and
+     the demonstration plays from its start beside the stack that says what goes into it (stack.js). The section is
+     one screen and a short runway tall and its content sticks, so the docked layout stays put for that runway.
+     The docked layout is the one of HALO's first screen: the demonstration at 44 %, the stack at 56 %, air around -->
+<section class="scrolly" id="top">
+  <div class="sticky">
+    <div class="dock">
+      <h2 class="dock-title dock-title--demo">Demonstration</h2>
+      <h2 class="dock-title dock-title--stack">Synthesis stack</h2>
+      <div class="slot" id="hero-slot"></div>
+      <!-- the stack (stack.js): one figure on the demonstration's clock. Three canvases draw it, one on another: the
+           figure, then the robot now and the hand's view in 3D (hero.js draws these), then the lines that run over
+           the robots. What can be read, pressed or framed lies over them, placed by the script: the step that
+           plays, two small views (the hand at its anchor as the object sees it, the root's path from above) and
+           the three layers' names -->
+      <div class="stack" id="stack">
+        <p class="sr-only">Three layers on the demonstration's clock: which hand is anchored on which object, the robot's poses with the three points that steer them, and every object's and joint's motion. Beside them, the hand at its anchor as seen from the object, and the root's path from above.</p>
+        <div class="stage" id="stack-stage">
+          <img class="stage-fallback" src="media/img/pipeline.jpg" alt="" loading="lazy">
+          <canvas class="stage-cv" id="stack-cv" aria-hidden="true"></canvas>
+          <canvas class="stage-cv" id="stack-gl" aria-hidden="true"></canvas>
+          <canvas class="stage-cv stage-top" id="stack-top" aria-hidden="true"></canvas>
+          <p class="chip" id="stack-chip" aria-hidden="true"><i class="chip-ring"></i><span class="chip-text"></span><i class="chip-caret"></i></p>
+          <figure class="tile" id="stack-tile-a" aria-hidden="true"><span class="tile-state"></span><figcaption><i></i><b></b></figcaption></figure>
+          <figure class="tile" id="stack-tile-b" aria-hidden="true"><figcaption><i></i><b>Root path</b></figcaption></figure>
+          <button type="button" class="lane" data-lane="1" style="--lc: var(--gold)" aria-pressed="false"><i>I</i><b>Grasp anchors</b><span>hand × object</span></button>
+          <button type="button" class="lane" data-lane="2" style="--lc: var(--orange)" aria-pressed="false"><i>II</i><b>Body motion</b><span>3 controls → 29 joints</span></button>
+          <button type="button" class="lane" data-lane="3" style="--lc: var(--blue)" aria-pressed="false"><i>I+II</i><b>Synthetic HOI</b><span class="lane-key" aria-hidden="true"><span><i style="--c: var(--blue)"></i>Objects</span><span><i style="--c: var(--gold)"></i>Contact</span><span><i style="--c: var(--ink)"></i>Joints</span><span class="lane-speed"><i></i>Speed</span></span></button>
+        </div>
+        <div class="stack-ctrl">
+          <div class="ctrl-g">
+            <button type="button" class="icon-btn" id="hero-play" aria-label="Pause the demonstration">
+              <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2.5" width="2.6" height="9" rx=".8" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx=".8" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4.2 2.6v8.8a.5.5 0 0 0 .76.43l7-4.4a.5.5 0 0 0 0-.86l-7-4.4a.5.5 0 0 0-.76.43Z" fill="currentColor"/></svg>
+            </button>
+            <div class="seg" id="hero-rate" role="group" aria-label="Playback speed">
+              <button type="button" data-rate="1" aria-pressed="true">1×</button>
+              <button type="button" data-rate="2" aria-pressed="false">2×</button>
+            </div>
+          </div>
+          <ul class="stack-key" aria-label="Key">
+            <li><i class="sw sw--done" aria-hidden="true"></i>Done</li>
+            <li><i class="sw sw--plan" aria-hidden="true"></i>To come</li>
+            <li><i class="sw sw--anchor" aria-hidden="true"></i>Anchored</li>
+            <li class="key-dots"><i style="--c: var(--root)" aria-hidden="true"></i>Root<i style="--c: var(--lwrist)" aria-hidden="true"></i>L wrist<i style="--c: var(--rwrist)" aria-hidden="true"></i>R wrist</li>
+          </ul>
+        </div>
+      </div>
+      <!-- what the chapter that plays is about: one of the three shows -->
+      <div class="dock-cap" aria-live="polite">
+        <div class="cap" data-cap="1" style="--lc: var(--gold)">
+          <p class="cap-tag"><b>Part I</b><span>Force closure</span><span>Object frame</span><span>Reusable</span></p>
+          <h3>Grasp anchors</h3>
+        </div>
+        <div class="cap" data-cap="2" style="--lc: var(--orange)">
+          <p class="cap-tag"><b>Part II</b><span>Root path</span><span>Wrist targets</span><span>Whole body</span></p>
+          <h3>Body motion</h3>
+        </div>
+        <div class="cap" data-cap="3" style="--lc: var(--blue)">
+          <p class="cap-tag"><b>Combine</b><span>Aligned</span><span>8 steps</span><span>84 s</span></p>
+          <h3>Synthetic HOI</h3>
+        </div>
+      </div>
+    </div>
+    <div class="screen" id="hero-screen">
+      <img class="fallback" src="media/img/teaser.png" alt="" loading="lazy">
+      <canvas id="hero-canvas" aria-label="A G1 humanoid in a laundry room opens a washing machine, takes a plush toy from a rack and drops it into the drum, fetches a jug of detergent from the counter, unscrews its cap, pours it into the machine's drawer, and closes the drawer and the door"></canvas>
+      <span class="curtain" aria-hidden="true"></span>
+      <span class="wash" aria-hidden="true"></span>
+      <span class="badge" aria-hidden="true"><i></i>Synthesized · no teleoperation</span>
+      <button type="button" class="bigplay" id="hero-bigplay" aria-label="Play the demonstration"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.6v8.8a.4.4 0 0 0 .6.35l7-4.4a.4.4 0 0 0 0-.7l-7-4.4a.4.4 0 0 0-.6.35Z" fill="currentColor"/></svg></button>
+      <div class="stepline" id="hero-step" aria-hidden="true"></div>
+      <!-- the programme as a bar along the frame's bottom edge: Part I's anchors, then the eight steps; a click or a drag seeks -->
+      <div class="stepbar" id="hero-bar" role="group" aria-label="The demonstration, part by part"></div>
+    </div>
+    <div class="hud">
+      <div class="title">
+        <span class="tag">Tech Report 2026</span>
+        <h1>InterHarness</h1>
+        <p class="subtitle">Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation</p>
+        <!-- each name links to the author's homepage, to Google Scholar where there is none, or to LinkedIn (Ruoli Dai);
+             Mengyang Li has none yet -->
+        <p class="authors">
+          <span><a href="https://scholar.google.com/citations?user=iW7y9CAAAAAJ" target="_blank" rel="noopener">Yufei Zhu</a><sup>1,2</sup></span>, <span><a href="https://ingrid789.github.io/IngridYu/" target="_blank" rel="noopener">Runyi Yu</a><sup>3†</sup></span>, <span><a href="https://wyhuai.github.io/info/" target="_blank" rel="noopener">Yinhuai Wang</a><sup>3</sup></span>, <span><a href="https://cybercal.github.io/" target="_blank" rel="noopener">Xingyu Chen</a><sup>1,4</sup></span>, <span><a href="https://taohuang13.github.io/" target="_blank" rel="noopener">Tao Huang</a><sup>1,5</sup></span>,
+          <span>Mengyang Li<sup>2</sup></span>, <span><a href="https://yushi-du.github.io/" target="_blank" rel="noopener">Yushi Du</a><sup>6</sup></span>, <span><a href="https://cqf.io/" target="_blank" rel="noopener">Qifeng Chen</a><sup>3</sup></span>, <span><a href="https://www.linkedin.com/in/tristan-ruoli-dai-b2369330/" target="_blank" rel="noopener">Ruoli Dai</a><sup>1</sup></span>, <span><a href="http://yuexinma.me/" target="_blank" rel="noopener">Yuexin Ma</a><sup>2†</sup></span>, <span><a href="https://www.leihan.org/" target="_blank" rel="noopener">Lei Han</a><sup>1†</sup></span>
+        </p>
+        <p class="affils">
+          <span><sup>1</sup>Noitom Robotics</span> <i>·</i> <span><sup>2</sup>ShanghaiTech</span> <i>·</i> <span><sup>3</sup>HKUST</span> <i>·</i> <span><sup>4</sup>HKUST-GZ</span><br>
+          <span><sup>5</sup>SJTU</span> <i>·</i> <span><sup>6</sup>HKU</span><br>
+          <span><sup>†</sup>Co-corresponding authors</span>
+        </p>
+        <div class="links">
+          <!-- the paper is served from this folder; swap the href for the arXiv link once there is one -->
+          <a class="pill primary" href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Paper</a>
+          <a class="pill" href="#synth">Method</a>
+        </div>
+      </div>
+    </div>
+    <div class="scrollhint" aria-hidden="true"><span>Scroll</span><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div>
+</section>
+
+<!-- the abstract and three numbers, as in the InterHarness paper (2026-12-06; its two figures were taken off again) -->
+<section class="overview" id="overview">
+  <div class="wide">
+    <div class="about">
+      <div class="abstract">
+        <h2><span class="sec-num">01 /</span> Abstract</h2>
+        <p>Humanoid loco-manipulation policies need large, diverse whole-body data with dexterous hand-object contact. Teleoperation demands skilled operators, while motion capture or video retargeted to a robot imposes human contacts on a different body, leaving hands inside objects and feet sliding.</p>
+        <p>We present <b class="synth">InterHarness</b>, a simulation harness in which a coding agent synthesizes such data on the robot's own body, without a demonstration of the task. The agent writes each task as a program over a growing skill library, from pick-and-place to stairs, sitting, and pushing and pulling. Each skill plans a kinematic reference in code, takes grasps validated in physics on the robot's own hand, turns the reference into whole-body motion with a sparse whole-body tracker and carries executable checks. A vision-language critic reviews rendered rollouts, and the agent turns each critique into a new check, so passing programs scale unattended.</p>
+        <p>Our central hypothesis is that <em>composition lowers the cost of diversity</em>. As the library grows, a new long-horizon task should need fewer new skills and less critique. In five days the agent wrote more than 50 task programs for the G1 and H2 humanoids and SMPL-X, from pick-and-place to mopping three rooms in one 190&nbsp;s rollout, and produced over 160&nbsp;h of checked data. On the G1, against GRAB and OMOMO retargeted by UMR, a hand is inside the object in under 1% of our frames instead of 30–46%, the object floats in at most 1% of transport frames instead of 10–35%, and our data is more diverse.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>50+</dt><dd>task programs written by the coding agent, from pick-and-place to mopping three rooms <span class="synth">G1 · H2 · SMPL-X</span></dd></div>
+        <div><dt>160&nbsp;h</dt><dd>of checked whole-body dexterous data, synthesized in five days <span class="synth">InterHarness</span></dd></div>
+        <div><dt>&gt;30×</dt><dd>fewer frames with a hand inside the object or the object floating than retargeted mocap <span class="synth">GRAB · OMOMO on the G1</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- the harness: the system around one demonstration, as a live diagram (harness-flow.js, harness-flow.css; the
+     pictures are media/flow/*.webp). Narrow screens get one still of the final state instead of the animation. -->
+<section class="flow" id="harness">
+  <div class="wide">
+    <h2><span class="sec-num">02 /</span> Harness</h2>
+    <div class="hf" id="hf">
+      <div class="hf-frame" id="hf-frame" role="img" aria-label="The harness: a coding agent writes task programs over a skill library, the simulator runs them, executable checks keep what passes, failed programs go back to the agent, and a critic's remarks on rendered rollouts add new checks and skills.">
+        <div class="hf-scaler" id="hf-scaler">
+          <div class="hf-stage" id="stage">
+      <svg id="back" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+          <!-- left column -->
+        <div class="box task" id="task" data-in="0.3" data-d="0.7" data-fx="up">
+          <div class="b-title"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.4"/><path d="M3.5 22c0-5.3 3.8-8.6 8.5-8.6s8.5 3.3 8.5 8.6z"/></svg>Task</div>
+          <div class="quote">“put the binoculars on the top shelf”</div>
+        </div>
+
+        <div class="box agent" id="agent" data-in="1.1" data-d="0.7" data-fx="up">
+          <div class="term" id="term"><span class="prompt">&gt;</span><span class="cursor" id="cursor">_</span>
+            <i class="cl" id="cl1"></i><i class="cl" id="cl2"></i><i class="cl" id="cl3"></i></div>
+          <div class="b-name">Agent</div>
+        </div>
+
+        <div class="box critic" id="critic" data-in="35.0" data-d="0.7" data-fx="up">
+          <div class="ics"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.4"/><path d="M3.5 22c0-5.3 3.8-8.6 8.5-8.6s8.5 3.3 8.5 8.6z"/></svg><svg class="ic" viewBox="0 0 24 24"><rect x="11" y="0.8" width="2" height="4" rx="1"/><circle cx="12" cy="1.6" r="1.6"/><rect x="2.5" y="5" width="19" height="16.5" rx="5"/><circle cx="8.4" cy="12.6" r="2.1" class="eye"/><circle cx="15.6" cy="12.6" r="2.1" class="eye"/></svg></div>
+          <div class="b-title">Critic</div>
+          <div class="who" id="critic-who">human or<br>VLM agent</div>
+          <div class="who remark" id="critic-remark">“wrist bends<br>at the grasp”</div>
+        </div>
+        <div class="rollouts" id="rollouts" data-in="35.15" data-d="0.6" data-fx="fade">rendered<br>rollouts</div>
+
+        <div class="writes" id="writes-label" data-in="1.9" data-d="0.6" data-fx="fade">
+          <div class="w1">writes</div>
+          <div class="w2">task programs,<br>skills, checks</div>
+        </div>
+
+        <!-- the harness: its header row -->
+        <div id="hhead">
+          <div class="hpill p-harness" id="harness-pill" data-in="2.9" data-d="0.6" data-fx="up">Harness</div>
+          <div class="skills" id="skills">
+            <span class="h-label" data-in="3.15" data-d="0.5" data-fx="up">Skill library</span>
+            <span class="skt" data-tag="walk" data-in="3.3" data-d="0.45" data-fx="up">walk</span>
+            <span class="skt" data-tag="squat" data-in="3.4" data-d="0.45" data-fx="up">squat</span>
+            <span class="skt" data-tag="grasp" data-in="3.5" data-d="0.45" data-fx="up">grasp</span>
+            <span class="skt" data-tag="place" data-in="3.6" data-d="0.45" data-fx="up">place</span>
+            <span class="skt new" data-tag="climb" id="tag-climb">climb</span>
+            <span class="skt new" data-tag="mop" id="tag-mop">mop</span>
+            <span class="dots" data-in="3.7" data-d="0.45" data-fx="up">…</span>
+          </div>
+          <div class="sim" id="sim" data-in="3.6" data-d="0.5" data-fx="up"><svg class="ic-sim" id="sim-globe" viewBox="0 0 24 24" aria-hidden="true"><circle class="g-fill" cx="12" cy="12" r="9.2"/><ellipse class="g-merid" cx="12" cy="12" rx="4.4" ry="9.2"/><path class="g-edge" d="M2.8 12h18.4M4 7.5h16M4 16.5h16"/><circle class="g-edge" cx="12" cy="12" r="9.2"/></svg><span class="h-label">Simulator</span></div>
+          <div class="checks" id="checks">
+            <span class="h-label" data-in="3.8" data-d="0.5" data-fx="up">Checks</span>
+            <span class="ck" data-ck="contact" data-in="3.95" data-d="0.45" data-fx="up"><span class="ck-t">contact</span><svg class="hmk ok" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><svg class="hmk no" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+            <span class="ck" data-ck="feet" data-in="4.05" data-d="0.45" data-fx="up"><span class="ck-t">feet</span><svg class="hmk ok" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><svg class="hmk no" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+            <span class="ck new" data-ck="wrist" id="ck-wrist"><span class="ck-t">+ wrist</span><svg class="hmk ok" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><svg class="hmk no" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+          </div>
+        </div>
+
+        <!-- sparse controls and the three bodies -->
+        <div id="sparse">
+          <div class="sp-head" data-in="4.15" data-d="0.5" data-fx="up">
+            <div class="sp-title">Sparse controls</div>
+            <div class="sp-chips"><span class="sc root">Root</span><span class="sc wrist">Left wrist</span><span class="sc wrist">Right wrist</span></div>
+          </div>
+          <div class="sp-row" data-in="4.3" data-d="0.5" data-fx="up"><div class="bn">SMPL-X</div><div class="bh">MANO hands</div><img data-src="media/flow/body_smplx.webp" alt=""><div class="obj">binoculars</div></div>
+          <div class="sp-row" data-in="4.42" data-d="0.5" data-fx="up"><div class="bn">Unitree G1</div><div class="bh">Revo2 hands</div><img data-src="media/flow/body_g1.webp" alt=""><div class="obj">wood chair</div></div>
+          <div class="sp-row" data-in="4.54" data-d="0.5" data-fx="up"><div class="bn">Unitree H2</div><div class="bh">Sharpa hands</div><img data-src="media/flow/body_h2.webp" alt=""><div class="obj">floor lamp</div></div>
+        </div>
+
+        <!-- Tool I -->
+        <div class="tool t1" id="t1" data-in="4.5" data-d="0.8" data-fx="wipe">
+          <div class="t-head"><span class="hpill">Tool I</span><span class="t-name">Grasp anchors</span></div>
+          <div class="steps">
+            <span class="stp">Hand × object</span><i class="sa"></i>
+            <span class="stp">Grasp poses</span><i class="sa"></i>
+            <span class="stp sim-step"><svg class="ic-sim" viewBox="0 0 24 24" aria-hidden="true"><circle class="g-fill" cx="12" cy="12" r="9.2"/><ellipse class="g-merid" cx="12" cy="12" rx="4.4" ry="9.2"/><path class="g-edge" d="M2.8 12h18.4M4 7.5h16M4 16.5h16"/><circle class="g-edge" cx="12" cy="12" r="9.2"/></svg>Hold test</span><i class="sa"></i>
+            <span class="stp">Filter</span>
+          </div>
+          <div class="rows">
+            <div class="hrow r1" data-in="5.0" data-d="0.5" data-fx="fade">
+              <div class="ho"><img data-src="media/flow/p1_smplx_hand.webp" alt=""><img data-src="media/flow/p1_smplx_object.webp" alt=""></div>
+              <i class="ra"></i>
+              <figure class="cands"><img data-src="media/flow/p1_smplx_cands.webp" alt=""><figcaption>455 tried</figcaption></figure>
+              <i class="ra"></i>
+              <figure class="kept k4"><div class="kg"><img data-src="media/flow/p1_smplx_anchor0.webp" alt=""><img data-src="media/flow/p1_smplx_anchor1.webp" alt=""><img data-src="media/flow/p1_smplx_anchor2.webp" alt=""><img data-src="media/flow/p1_smplx_anchor3.webp" alt=""></div><figcaption>4 kept</figcaption></figure>
+            </div>
+            <div class="hrow r2" data-in="5.15" data-d="0.5" data-fx="fade">
+              <div class="ho"><img data-src="media/flow/p1_g1_hand.webp" alt=""><img data-src="media/flow/p1_g1_object.webp" alt=""></div>
+              <i class="ra"></i>
+              <figure class="cands"><img data-src="media/flow/p1_g1_cands.webp" alt=""><figcaption>186 tried</figcaption></figure>
+              <i class="ra"></i>
+              <figure class="kept k3"><div class="kg"><img data-src="media/flow/p1_g1_anchor0.webp" alt=""><img data-src="media/flow/p1_g1_anchor1.webp" alt=""><img data-src="media/flow/p1_g1_anchor2.webp" alt=""></div><figcaption>3 kept</figcaption></figure>
+            </div>
+            <div class="hrow r3" data-in="5.3" data-d="0.5" data-fx="fade">
+              <div class="ho"><img data-src="media/flow/p1_h2_hand.webp" alt=""><img data-src="media/flow/p1_h2_object.webp" alt=""></div>
+              <i class="ra"></i>
+              <figure class="cands"><img data-src="media/flow/p1_h2_cands.webp" alt=""><figcaption>3240 tried</figcaption></figure>
+              <i class="ra"></i>
+              <figure class="kept k4w"><div class="kg"><img data-src="media/flow/p1_h2_anchor0.webp" alt=""><img data-src="media/flow/p1_h2_anchor1.webp" alt=""><img data-src="media/flow/p1_h2_anchor2.webp" alt=""><img data-src="media/flow/p1_h2_anchor3.webp" alt=""></div><figcaption>4 kept</figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="join j1" id="j1" data-in="5.4" data-d="0.45" data-fx="scale"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5v13M9.5 16h13"/></svg></div>
+
+        <!-- Tool II -->
+        <div class="tool t2" id="t2" data-in="5.5" data-d="0.8" data-fx="wipe">
+          <div class="t-head"><span class="hpill">Tool II</span><span class="t-name">Body motion</span></div>
+          <div class="steps">
+            <span class="stp">Root path</span><i class="sa"></i>
+            <span class="stp">Wrist targets</span><i class="sa"></i>
+            <span class="stp sim-step"><svg class="ic-sim" viewBox="0 0 24 24" aria-hidden="true"><circle class="g-fill" cx="12" cy="12" r="9.2"/><ellipse class="g-merid" cx="12" cy="12" rx="4.4" ry="9.2"/><path class="g-edge" d="M2.8 12h18.4M4 7.5h16M4 16.5h16"/><circle class="g-edge" cx="12" cy="12" r="9.2"/></svg>Tracking</span>
+          </div>
+          <div class="rows">
+            <div class="hrow" data-in="5.95" data-d="0.5" data-fx="fade">
+              <figure><img data-src="media/flow/p2_smplx_targets.webp" alt=""><figcaption>root + right wrist</figcaption></figure><i class="ra"></i>
+              <figure><img data-src="media/flow/p2_smplx_track.webp" alt=""><figcaption>tracker → body</figcaption></figure>
+            </div>
+            <div class="hrow" data-in="6.1" data-d="0.5" data-fx="fade">
+              <figure><img data-src="media/flow/p2_g1_targets.webp" alt=""><figcaption>root + both wrists</figcaption></figure><i class="ra"></i>
+              <figure><img data-src="media/flow/p2_g1_track.webp" alt=""><figcaption>footsteps + tracker</figcaption></figure>
+            </div>
+            <div class="hrow" data-in="6.25" data-d="0.5" data-fx="fade">
+              <figure><img data-src="media/flow/p2_h2_targets.webp" alt=""><figcaption>root + both wrists</figcaption></figure><i class="ra"></i>
+              <figure><img data-src="media/flow/p2_h2_track.webp" alt=""><figcaption>footsteps + tracker</figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="join j2" id="j2" data-in="6.3" data-d="0.45" data-fx="scale"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 16h12.5M16.5 10.5 22 16l-5.5 5.5"/></svg></div>
+
+        <!-- Combine and the verified data -->
+        <div class="tool t3" id="t3" data-in="6.4" data-d="0.8" data-fx="wipe">
+          <div class="t-head"><span class="hpill">Combine</span><span class="t-name">Verified data</span></div>
+          <div class="steps">
+            <span class="stp">Compose</span><i class="sa"></i>
+            <span class="stp" id="chip-check">Check</span><i class="sa"></i>
+            <span class="stp">Scale</span>
+          </div>
+          <div class="counter" data-in="6.9" data-d="0.5" data-fx="fade"><span class="c-n" id="count">0</span><span class="c-l">clips</span></div>
+          <div class="grid" id="grid"></div>
+        </div>
+
+        <div class="fails-label" id="fails-label"><b>check fails:</b> the agent reads the report and revises</div>
+
+        <!-- packets, cards and what travels: above everything -->
+        <div id="movers"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hf-controls">
+        <div class="hf-chapters" role="group" aria-label="Chapters">
+          <button type="button" aria-pressed="true">Write</button><button type="button" aria-pressed="false">Run</button><button type="button" aria-pressed="false">Check</button><button type="button" aria-pressed="false">Grow</button>
+        </div>
+        <div class="hf-legend" aria-hidden="true"><span><i style="background:#6c9dff"></i>task program</span><span><i style="background:#f4685c"></i>failed check</span><span><i style="background:#b892f6"></i>critique</span></div>
+        <div class="hf-actions"><button type="button" id="hf-play">Pause</button><button type="button" id="hf-replay">Replay</button></div>
+      </div>
+      <div class="hf-still"><img data-src="media/flow/still.webp" alt="The harness diagram in its final state: the agent, the skill library with the new skills climb and mop, the checks with the new wrist check, the two tools and the grid of verified demonstrations." width="1896" height="896" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <p class="flow-banner">
+    <strong>
+      <span class="fb-loop"><em class="fb-write">Write.</em> <em class="fb-check">Check.</em> <em class="fb-revise">Revise.</em></span>
+      <span class="fb-div" aria-hidden="true">·</span>
+      <span class="fb-grow">The library <em class="fb-accent">grows as it runs.</em></span>
+    </strong>
+  </p>
+</section>
+
+<!-- the method: how a demonstration is made, one example per body (SMPL-X, G1, H2) in five layers on one 3D stage
+     that sticks while the page scrolls through them (method.js, method.css; data in media/method/) -->
+<section class="how" id="synth" data-step="1">
+  <div class="pin">
+    <div class="wide">
+      <div class="synth-head">
+        <h2><span class="sec-num">03 /</span> Method</h2>
+        <div class="bodies" role="group" aria-label="Body">
+          <button type="button" data-body="smplx" aria-pressed="true">SMPL-X humanoid</button>
+          <button type="button" data-body="g1" aria-pressed="false">G1 + Revo2</button>
+          <button type="button" data-body="h2" aria-pressed="false">H2 + Sharpa Wave</button>
+        </div>
+      </div>
+
+      <ol class="pipe" aria-label="Steps">
+        <li style="--a: var(--gold)"><button type="button" data-step="1"><i>1</i><b>Grasp anchors</b><small>mesh → anchors</small></button></li>
+        <li style="--a: var(--green)"><button type="button" data-step="2"><i>2</i><b>Interaction plan</b><small>anchor + scene → targets</small></button></li>
+        <li style="--a: var(--orange)"><button type="button" data-step="3"><i>3</i><b>Body motion</b><small>targets → whole body</small></button></li>
+        <li style="--a: var(--blue)"><button type="button" data-step="4"><i>4</i><b>Compose &amp; check</b><small>body + anchor → demo</small></button></li>
+        <li style="--a: var(--ink)"><button type="button" data-step="5"><i>5</i><b>Scale</b><small>× anchors × destinations</small></button></li>
+      </ol>
+
+      <div class="synth-body">
+        <div class="stage3d" id="stage3d">
+          <canvas id="synth-canvas" aria-label="The example in 3D: binoculars picked up from a table and put on the top board of a shelf by an SMPL-X humanoid"></canvas>
+          <div class="labels" id="synth-labels" aria-hidden="true"></div>
+          <ul class="keys" id="synth-keys" aria-hidden="true"></ul>
+          <span class="example" id="synth-example">Binoculars · table → shelf, top board</span>
+          <div class="hint" aria-hidden="true">Drag to turn · double-click to reset</div>
+          <div class="loading" id="synth-loading">Loading the example…</div>
+        </div>
+        <div class="timeline" id="synth-timeline" aria-hidden="true"><div class="segs"></div><span class="head"></span></div>
+        <aside class="side" aria-live="polite">
+          <h3 id="synth-title"></h3>
+          <p id="synth-text"></p>
+          <div class="readout" id="synth-readout"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- gallery: diverse non-pick-and-place skills and long-horizon clips (viewer.js, viewer3d.js, code.js) -->
+<section class="gallery" id="results">
+  <div class="wide">
+    <h2><span class="sec-num">04 /</span> Gallery</h2>
+    <div class="tabs" role="tablist" aria-label="Result sets">
+      <button type="button" role="tab" data-set="top" aria-selected="true">Highlights</button>
+      <button type="button" role="tab" data-set="human" aria-selected="false">SMPL-X humanoid</button>
+      <button type="button" role="tab" data-set="g1" aria-selected="false">G1 + Revo2</button>
+      <button type="button" role="tab" data-set="h2" aria-selected="false">H2 + Sharpa Wave</button>
+    </div>
+    <p class="setnote" id="setnote" aria-live="polite"></p>
+    <div class="vcards" id="viewer-cards"></div>
+    <!-- skills beyond pick-and-place reuse the skills before them: per skill a clip, a sentence, and the calls (code.js) -->
+    <div class="coded" id="coded" aria-label="Skills beyond pick-and-place reuse earlier skills">
+      <div class="cd-head">
+        <div class="cd-title">
+          <span class="cd-badge">New skills reuse old ones</span>
+          <p class="cd-desc">A composed skill is mostly calls to what the library already has. From the G1's skill code:</p>
+        </div>
+        <div class="cd-tabs" role="tablist" aria-label="Skills"></div>
+      </div>
+      <div class="cd-body">
+        <button type="button" class="cd-clip" id="cd-clip" aria-label="Open this clip in the 3D viewer">
+          <img alt="" width="960" height="540" decoding="async">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="cd-open" aria-hidden="true">Open in 3D</span>
+        </button>
+        <div class="cd-side">
+          <p class="cd-note" id="cd-note"></p>
+          <ul class="cd-uses" id="cd-uses" aria-label="Reuses"></ul>
+          <div class="cd-pane">
+            <p class="cd-file" id="cd-file"></p>
+            <pre class="cd-code" id="cd-calls" tabindex="0" aria-label="The calls that reuse earlier skills"></pre>
+            <details class="cd-more" id="cd-more">
+              <summary><span><span class="cd-show">Show</span><span class="cd-hide">Hide</span> <span id="cd-morelabel">the excerpt around these calls</span></span></summary>
+              <pre class="cd-code" id="cd-code" tabindex="0" aria-label="Code excerpt"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- long-horizon examples: the two clips in scanned rooms as large cards (viewer.js; a tab of the grid until 2026-12-09) -->
+    <div class="coded longh" id="longh" aria-label="Long-horizon examples">
+      <div class="cd-head">
+        <div class="cd-title">
+          <span class="cd-badge">Long-horizon tasks</span>
+          <p class="cd-desc">Each clip is one rollout in a scanned room. The bar under it shows the skill at work at every moment.</p>
+        </div>
+      </div>
+      <div class="vcards few" id="long-cards"></div>
+    </div>
+  </div>
+  <dialog class="vdialog" id="viewer-dialog" aria-labelledby="vd-title" tabindex="-1">
+    <div class="vd-bar">
+      <p class="vd-head"><span id="vd-kind"></span><b id="vd-title"></b></p>
+      <span class="vd-count" id="vd-count" aria-live="polite"></span>
+      <button type="button" class="vd-btn" id="vd-prev" aria-label="Previous clip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="vd-btn" id="vd-next" aria-label="Next clip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="vd-btn vd-close" id="vd-close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="viewer-shell" id="viewer-shell">
+      <div class="viewer-stage">
+        <canvas id="viewer-canvas" aria-label="Interactive 3D motion viewer"></canvas>
+        <canvas id="viewer-canvas-scene" aria-label="Interactive 3D motion viewer, in a scanned room" hidden></canvas>
+        <div class="viewer-badge" id="viewer-badge"></div>
+        <div class="viewer-cams" role="group" aria-label="Camera view">
+          <button type="button" data-vcam="path" aria-pressed="false" title="The camera path planned with the motion" hidden>Cinematic</button>
+          <button type="button" data-vcam="follow" aria-pressed="true">Follow</button>
+          <button type="button" data-vcam="hand" aria-pressed="false">Hand</button>
+          <button type="button" data-vcam="overview" aria-pressed="false">Overview</button>
+          <span class="vsep" aria-hidden="true"></span>
+          <button type="button" id="v-zin" title="Zoom in" aria-label="Zoom in">+</button>
+          <button type="button" id="v-zout" title="Zoom out" aria-label="Zoom out">−</button>
+          <button type="button" id="v-reset" title="Reset view">Reset</button>
+        </div>
+        <div class="viewer-hint" aria-hidden="true">Drag to orbit · Right-drag to pan · Scroll to zoom</div>
+        <div class="viewer-loading" id="viewer-loading" hidden>Loading 3D scene…</div>
+        <div class="viewer-bar">
+          <button type="button" class="vbtn" id="v-play" aria-label="Pause"></button>
+          <input type="range" id="v-scrub" min="0" max="1" step="0.001" value="0" aria-label="Timeline">
+          <span class="vtime" id="v-time">0.0s / 0.0s</span>
+          <div class="vspeeds" role="group" aria-label="Playback speed">
+            <button type="button" data-vspeed="0.25" aria-pressed="false">0.25×</button>
+            <button type="button" data-vspeed="0.5" aria-pressed="false">0.5×</button>
+            <button type="button" data-vspeed="1" aria-pressed="true">1×</button>
+            <button type="button" data-vspeed="2" aria-pressed="false">2×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<!-- visual data (2026-12-09): synthesized G1 rollouts replayed in iTHOR rooms and rendered in Blender Cycles from a
+     camera that follows the robot, with the G1's head camera inset in a corner of each clip. Two tabs (room groups),
+     each with a row of small objects and a row of large ones, five tiles to a row. The layout and the hover are those
+     of HALO's Gallery: a tile plays and grows where it is while the pointer rests on it or it has the keyboard focus,
+     a tap does it on a touch screen (site.js). Tabs and tiles are written by tools/build_ego_clips.py from
+     tools/ego_clips.tsv; the clips are media/ego/<id>.mp4 with a poster <id>.webp -->
+<section class="ego" id="ego" aria-labelledby="ego-title">
+  <div class="wide">
+    <h2 id="ego-title"><span class="sec-num">05 /</span> Visual data</h2>
+    <p class="sec-sub">Rendered rollouts, each with the robot's head camera in a corner<span class="ego-hint"> · <span class="ego-hint-mouse">hover over a clip to play it</span><span class="ego-hint-touch">tap a clip to play it</span></span></p>
+    <!-- ego-sets: written by tools/build_ego_clips.py from tools/ego_clips.tsv (edit the list, not these lines) -->
+    <div class="ego-tabs" role="group" aria-label="Rooms">
+      <button type="button" data-ego="set1" aria-pressed="true">Kitchen and living room</button>
+      <button type="button" data-ego="set2" aria-pressed="false">Two more living rooms</button>
+    </div>
+    <div class="ego-set" data-ego="set1" role="group" aria-label="Kitchen and living room">
+      <div class="ego-row">
+        <h3 class="ego-row-h" id="ego-set1-small">Small objects</h3>
+        <ul class="ego-gal" aria-labelledby="ego-set1-small">
+          <li tabindex="0" data-corner="tr"><figure><img class="ego-poster" src="media/ego/apple.webp?v=a8c33f03" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/apple.mp4?v=dbb67e9f" muted loop playsinline preload="none" aria-label="Apple, kitchen , shelf to shelf: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top right corner"></video><figcaption><b>Apple</b><span>kitchen · shelf → shelf</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/bowl.webp?v=e58fbed2" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/bowl.mp4?v=813f34dc" muted loop playsinline preload="none" aria-label="Bowl, kitchen , table to tray: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Bowl</b><span>kitchen · table → tray</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/train.webp?v=036a5fe6" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/train.mp4?v=8b533fd0" muted loop playsinline preload="none" aria-label="Toy train, living room , pedestal to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Toy train</b><span>living room · pedestal → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/mug.webp?v=0e165270" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/mug.mp4?v=519ba7e1" muted loop playsinline preload="none" aria-label="Mug, living room , shelf to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Mug</b><span>living room · shelf → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tr"><figure><img class="ego-poster" src="media/ego/alarmclock.webp?v=1cf96a34" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/alarmclock.mp4?v=7cf6afc6" muted loop playsinline preload="none" aria-label="Alarm clock, living room , floor to cabinet: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top right corner"></video><figcaption><b>Alarm clock</b><span>living room · floor → cabinet</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/wineglass.webp?v=486b5393" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/wineglass.mp4?v=8cd6675c" muted loop playsinline preload="none" aria-label="Wine glass, kitchen , swirled, then set back on the table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Wine glass</b><span>kitchen · swirled, then set back on the table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/hammer.webp?v=fedccb21" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/hammer.mp4?v=7a84bf48" muted loop playsinline preload="none" aria-label="Hammer, living room , a strike, then set back on the table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Hammer</b><span>living room · a strike, then set back on the table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/fryingpan.webp?v=231258c0" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/fryingpan.mp4?v=a7012d2a" muted loop playsinline preload="none" aria-label="Frying pan, kitchen , by the handle, a palm under the pan, tray to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Frying pan</b><span>kitchen · by the handle, a palm under the pan, tray → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/piggybank.webp?v=cbd5b509" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/piggybank.mp4?v=f0dec97b" muted loop playsinline preload="none" aria-label="Piggy bank, kitchen , in two hands, table to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Piggy bank</b><span>kitchen · in two hands, table → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/duck.webp?v=3fc77f08" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/duck.mp4?v=a51e24f6" muted loop playsinline preload="none" aria-label="Toy duck, kitchen , floor to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Toy duck</b><span>kitchen · floor → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+        </ul>
+      </div>
+      <div class="ego-row">
+        <h3 class="ego-row-h" id="ego-set1-large">Large objects</h3>
+        <ul class="ego-gal" aria-labelledby="ego-set1-large">
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/woodchair.webp?v=95015326" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/woodchair.mp4?v=1d0485a8" muted loop playsinline preload="none" aria-label="Wooden chair, kitchen , carried by its legs, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Wooden chair</b><span>kitchen · carried by its legs, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/trashcan.webp?v=1c7c3aa5" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/trashcan.mp4?v=a9a3e6b3" muted loop playsinline preload="none" aria-label="Trash can, kitchen , floor to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Trash can</b><span>kitchen · floor → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/monitor.webp?v=a2651ff3" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/monitor.mp4?v=a62a84fd" muted loop playsinline preload="none" aria-label="Monitor, living room , hugged to the chest, table to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Monitor</b><span>living room · hugged to the chest, table → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/largebox.webp?v=953d817b" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/largebox.mp4?v=98b3fd71" muted loop playsinline preload="none" aria-label="Large box, kitchen , pushed across the floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Large box</b><span>kitchen · pushed across the floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/suitcase.webp?v=d42caa1f" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/suitcase.mp4?v=20e69eaf" muted loop playsinline preload="none" aria-label="Suitcase, living room , held between two palms, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Suitcase</b><span>living room · held between two palms, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/floorlamp.webp?v=ceaf1665" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/floorlamp.mp4?v=cc1e94d3" muted loop playsinline preload="none" aria-label="Floor lamp, living room , carried upright, one hand on the column, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Floor lamp</b><span>living room · carried upright, one hand on the column, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/box_kick.webp?v=a18fcf69" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/box_kick.mp4?v=5cc3f1bf" muted loop playsinline preload="none" aria-label="Small box, living room , kicked twice along the floor, right foot first: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Small box</b><span>living room · kicked twice along the floor, right foot first</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/woodchair_back.webp?v=318f3821" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/woodchair_back.mp4?v=62f9adcf" muted loop playsinline preload="none" aria-label="Wooden chair, living room , from behind, hands over the backrest, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Wooden chair</b><span>living room · from behind, hands over the backrest, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/smalltable_leg.webp?v=ffb188dd" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/smalltable_leg.mp4?v=f35c0670" muted loop playsinline preload="none" aria-label="Small table, kitchen , one hand on a leg, table to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Small table</b><span>kitchen · one hand on a leg, table → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/tripod.webp?v=66182d8a" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/tripod.mp4?v=a451b812" muted loop playsinline preload="none" aria-label="Tripod, kitchen , carried upright in two hands, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Tripod</b><span>kitchen · carried upright in two hands, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ego-set" data-ego="set2" role="group" aria-label="Two more living rooms" hidden>
+      <div class="ego-row">
+        <h3 class="ego-row-h" id="ego-set2-small">Small objects</h3>
+        <ul class="ego-gal" aria-labelledby="ego-set2-small">
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/headphones.webp?v=d3db3f2c" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/headphones.mp4?v=febba959" muted loop playsinline preload="none" aria-label="Headphones, living room , tray to shelf: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Headphones</b><span>living room · tray → shelf</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/phone.webp?v=e2e8d395" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/phone.mp4?v=62a7a311" muted loop playsinline preload="none" aria-label="Phone, living room , table to pedestal: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Phone</b><span>living room · table → pedestal</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/banana.webp?v=5ff98184" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/banana.mp4?v=c3b7b08f" muted loop playsinline preload="none" aria-label="Banana, living room , table to pedestal: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Banana</b><span>living room · table → pedestal</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/waterbottle.webp?v=7d10004e" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/waterbottle.mp4?v=41a2a71f" muted loop playsinline preload="none" aria-label="Water bottle, living room , shelf to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Water bottle</b><span>living room · shelf → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tr"><figure><img class="ego-poster" src="media/ego/stapler.webp?v=734a21c3" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/stapler.mp4?v=4c5091e6" muted loop playsinline preload="none" aria-label="Stapler, living room , passed hand to hand, pedestal to table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top right corner"></video><figcaption><b>Stapler</b><span>living room · passed hand to hand, pedestal → table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/lightbulb.webp?v=77ea410b" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/lightbulb.mp4?v=557916a0" muted loop playsinline preload="none" aria-label="Light bulb, living room , screwed in overhead, then set back on the table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Light bulb</b><span>living room · screwed in overhead, then set back on the table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/gamecontroller.webp?v=07e89cf9" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/gamecontroller.mp4?v=d7de96ed" muted loop playsinline preload="none" aria-label="Game controller, living room , steered in the hands, then set back on the table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Game controller</b><span>living room · steered in the hands, then set back on the table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/flashlight.webp?v=a8aaffbe" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/flashlight.mp4?v=24537461" muted loop playsinline preload="none" aria-label="Flashlight, living room , shone ahead, then set back on the table: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Flashlight</b><span>living room · shone ahead, then set back on the table</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="bl"><figure><img class="ego-poster" src="media/ego/camera_edge.webp?v=8a588300" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/camera_edge.mp4?v=cac3b0bc" muted loop playsinline preload="none" aria-label="Camera, living room , set down on its edge, table to cabinet: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom left corner"></video><figcaption><b>Camera</b><span>living room · set down on its edge, table → cabinet</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/toothpaste.webp?v=d44eca07" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/toothpaste.mp4?v=0af89432" muted loop playsinline preload="none" aria-label="Toothpaste, living room , passed hand to hand, shelf to cabinet: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Toothpaste</b><span>living room · passed hand to hand, shelf → cabinet</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+        </ul>
+      </div>
+      <div class="ego-row">
+        <h3 class="ego-row-h" id="ego-set2-large">Large objects</h3>
+        <ul class="ego-gal" aria-labelledby="ego-set2-large">
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/whitechair.webp?v=7f2b550e" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/whitechair.mp4?v=c4fbdf22" muted loop playsinline preload="none" aria-label="White chair, living room , carried by its legs, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>White chair</b><span>living room · carried by its legs, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/crate.webp?v=eddc008e" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/crate.mp4?v=617342ae" muted loop playsinline preload="none" aria-label="Plastic crate, living room , floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Plastic crate</b><span>living room · floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/sidetable.webp?v=747bc353" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/sidetable.mp4?v=4585e7b5" muted loop playsinline preload="none" aria-label="Small table, living room , lifted and carried, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Small table</b><span>living room · lifted and carried, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/vacuum.webp?v=e5cf1af3" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/vacuum.mp4?v=76f5f6eb" muted loop playsinline preload="none" aria-label="Stick vacuum, living room , vacuuming the floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Stick vacuum</b><span>living room · vacuuming the floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tr"><figure><img class="ego-poster" src="media/ego/lowtable.webp?v=7c791aca" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/lowtable.mp4?v=6192e5f9" muted loop playsinline preload="none" aria-label="Low table, living room , carried by two legs, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top right corner"></video><figcaption><b>Low table</b><span>living room · carried by two legs, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tr"><figure><img class="ego-poster" src="media/ego/smalltable_top.webp?v=9c1eb1c8" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/smalltable_top.mp4?v=44721ccf" muted loop playsinline preload="none" aria-label="Small table, living room , two hands on the top&#x27;s edges, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top right corner"></video><figcaption><b>Small table</b><span>living room · two hands on the top&#x27;s edges, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tr"><figure><img class="ego-poster" src="media/ego/mop.webp?v=11a8746e" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/mop.mp4?v=1abc8e4a" muted loop playsinline preload="none" aria-label="Mop, living room , lying, pushed along the floor by the stick: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top right corner"></video><figcaption><b>Mop</b><span>living room · lying, pushed along the floor by the stick</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="br"><figure><img class="ego-poster" src="media/ego/box_shove.webp?v=1b6a6f74" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/box_shove.mp4?v=717c2f8e" muted loop playsinline preload="none" aria-label="Small box, living room , shoved along the floor from a squat: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the bottom right corner"></video><figcaption><b>Small box</b><span>living room · shoved along the floor from a squat</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/whitechair_push.webp?v=82b04e8f" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/whitechair_push.mp4?v=81f68b2f" muted loop playsinline preload="none" aria-label="White chair, living room , pushed by its top rail: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>White chair</b><span>living room · pushed by its top rail</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+          <li tabindex="0" data-corner="tl"><figure><img class="ego-poster" src="media/ego/woodchair_posts.webp?v=3d14bf01" alt="" width="800" height="600" loading="lazy" decoding="async"><video class="ego-vid" data-src="media/ego/woodchair_posts.mp4?v=ad77b250" muted loop playsinline preload="none" aria-label="Wooden chair, living room , two hands on the back posts, floor to floor: a synthesized G1 rollout seen from a camera that follows the robot, with the robot&#x27;s head camera in the top left corner"></video><figcaption><b>Wooden chair</b><span>living room · two hands on the back posts, floor → floor</span></figcaption><i class="ego-cam" aria-hidden="true">Head camera</i></figure></li>
+        </ul>
+      </div>
+    </div>
+    <!-- /ego-sets -->
+    <p class="ego-note">Rooms by the Allen Institute for AI (Ai2), licensed under CC BY 4.0 (iTHOR, through MolmoSpaces).</p>
+  </div>
+</section>
+
+<!-- dataset map (2026-12-10, a first version while the dataset is still being organized): one point per synthesized
+     rollout, placed by a t-SNE of contact-centred motion features, coloured by interaction, object, size or hands
+     (datamap.js, a 2D canvas). The points are media/datamap/points.json, written by tools/build_datamap.py from the
+     runs' folders; the numbers in the text are filled in from that file (data-dmap), these are only what shows until
+     it has loaded. The plot keeps its size while it loads, so nothing below it moves -->
+<section class="dmap" id="datamap" aria-labelledby="dmap-title">
+  <div class="wide">
+    <h2 id="dmap-title"><span class="sec-num">06 /</span> Dataset map</h2>
+    <p class="sec-sub"><span data-dmap="n">3,879</span> synthesized G1 + Revo2 rollouts, one point each: a t-SNE of contact-centred motion features<span class="dmap-hint"> · <span class="dmap-hint-mouse">hover over a point</span><span class="dmap-hint-touch">tap a point</span></span></p>
+    <div class="dmap-modes" role="group" aria-label="Colour by">
+      <span class="dmap-modes-l" aria-hidden="true">Colour by</span>
+      <button type="button" data-dmap-mode="interaction" aria-pressed="true">Interaction</button>
+      <button type="button" data-dmap-mode="category" aria-pressed="false">Object</button>
+      <button type="button" data-dmap-mode="size" aria-pressed="false">Size</button>
+      <button type="button" data-dmap-mode="hands" aria-pressed="false">Hands</button>
+    </div>
+    <div class="dmap-body">
+      <div class="dmap-plot">
+        <canvas role="img" aria-label="Dataset map: synthesized rollouts as points, placed by a t-SNE of their motion"></canvas>
+        <div class="dmap-card" hidden></div>
+        <span class="dmap-tag" aria-hidden="true">t-SNE · axes have no units</span>
+      </div>
+      <div class="dmap-side">
+        <p class="dmap-legend-h">Interaction</p>
+        <ul class="dmap-legend" aria-label="Interaction"></ul>
+        <p class="dmap-note">A point is what happens around the object, not where the robot walks or for how long: per hand, whether it holds or pushes the object, where its palm is relative to the object and to the pelvis, how far its fingers close; the object's height, tilt and travel; the pelvis's height; the feet's distance to the object; each read at twelve moments aligned on the grasp and the release, and the object's size. PCA to <span data-dmap="pca">40</span> dimensions, then t-SNE (perplexity <span data-dmap="perplexity">30</span>). On average <span data-dmap="purity">82</span> % of a point's <span data-dmap="k">15</span> nearest neighbours share its interaction (<span data-dmap="shuffled">20</span> % with the labels shuffled); tabletop and shelf pick-and-place mix the most. Official runs as of <span data-dmap="made">2026-12-10</span>: the dataset is still being organized.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="cite">
+  <div class="wide">
+    <div class="end">
+      <p>InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation · Tech Report 2026</p>
+      <a class="pill" href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="hero.js"></script>
+<script type="module" src="viewer.js"></script>
+<script type="module" src="method.js"></script>
+<script type="module" src="datamap.js"></script>
+<script src="site.js"></script>
+<script src="harness-flow.js" defer></script>
+<script src="code.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1535 @@
+{
+  "robots": {
+    "smplx": "media/viewer/robots/smplx.glb",
+    "g1": "media/viewer/robots/g1.glb",
+    "h2": "media/viewer/robots/h2.glb"
+  },
+  "tabs": {
+    "human": {
+      "label": "SMPL-X humanoid",
+      "clips": [
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 310,
+          "duration": 20.67,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.2582588195800781,
+              0.0,
+              -2.4940297686393187
+            ],
+            [
+              0.23795875906944275,
+              1.8367677927017212,
+              0.1553720086812973
+            ]
+          ],
+          "id": "hum_19_inhand_flip270",
+          "title": "Cube 270\u00b0 palm flip",
+          "kind": "In-hand manipulation",
+          "default_cam": "hand",
+          "azimuth": 45,
+          "thumb": "media/viewer/thumbs/hum_19_inhand_flip270.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 290,
+          "duration": 19.33,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.0995664596557617,
+              0.0,
+              -3.3184066508495147
+            ],
+            [
+              0.23892182111740112,
+              1.8174676895141602,
+              0.13649128377437592
+            ]
+          ],
+          "id": "hum_20_inhand_translate",
+          "title": "Bar finger-gaiting",
+          "kind": "In-hand manipulation",
+          "default_cam": "hand",
+          "azimuth": 45,
+          "thumb": "media/viewer/thumbs/hum_20_inhand_translate.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 186,
+          "duration": 12.4,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.5350000262260437,
+              0.0,
+              -0.6888898611068726
+            ],
+            [
+              0.5350000262260437,
+              1.8242013454437256,
+              2.4705450534820557
+            ]
+          ],
+          "id": "hum_06_box_push",
+          "title": "Plastic box push on table",
+          "kind": "Push",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/hum_06_box_push.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 190,
+          "duration": 12.67,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.5350000262260437,
+              0.0,
+              -0.6888898611068726
+            ],
+            [
+              0.5350000262260437,
+              1.8242013454437256,
+              2.47055983543396
+            ]
+          ],
+          "id": "hum_22_box_pull",
+          "title": "Plastic box pull on table",
+          "kind": "Pull",
+          "default_cam": "follow",
+          "azimuth": -35,
+          "thumb": "media/viewer/thumbs/hum_22_box_pull.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 117,
+          "duration": 7.8,
+          "n_robot": 52,
+          "n_obj": 0,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.0664499998092651,
+              0.0,
+              -0.699999988079071
+            ],
+            [
+              4.199999809265137,
+              2.5619187355041504,
+              0.699999988079071
+            ]
+          ],
+          "id": "hum_07_stairs_walk",
+          "title": "Up the stairs",
+          "kind": "Terrain",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/hum_07_stairs_walk.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 413,
+          "duration": 27.53,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.789236068725586,
+              0.0,
+              -1.144782304763794
+            ],
+            [
+              5.417553901672363,
+              2.352839469909668,
+              0.6000000238418579
+            ]
+          ],
+          "id": "hum_08_stairs_carry",
+          "title": "Water bottle over stairs",
+          "kind": "Carry on terrain",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/hum_08_stairs_carry.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 339,
+          "duration": 22.6,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.4574090242385864,
+              0.0,
+              -0.40276670455932617
+            ],
+            [
+              5.545000076293945,
+              2.5683140754699707,
+              0.39500001072883606
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 3.6
+            }
+          },
+          "id": "hum_21_stairs_pick",
+          "title": "Banana from stairs to table",
+          "kind": "Pick and place on terrain",
+          "default_cam": "follow",
+          "azimuth": 70,
+          "thumb": "media/viewer/thumbs/hum_21_stairs_pick.jpg",
+          "thumb_at": 0.243
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 86,
+          "duration": 5.73,
+          "n_robot": 52,
+          "n_obj": 0,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.10358926653862,
+              0.0,
+              -0.85174161195755
+            ],
+            [
+              2.6656625270843506,
+              1.8692495822906494,
+              0.8731776475906372
+            ]
+          ],
+          "id": "hum_09_balance_beam",
+          "title": "Walk across balance beam",
+          "kind": "Terrain",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/hum_09_balance_beam.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 807,
+          "duration": 53.8,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.076566457748413,
+              0.0,
+              -1.546764612197876
+            ],
+            [
+              0.4025551378726959,
+              1.8180959224700928,
+              0.7471401691436768
+            ]
+          ],
+          "id": "hum_10_chair_sit",
+          "title": "Pull out chair and sit",
+          "kind": "Sit",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/hum_10_chair_sit.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 165,
+          "duration": 11.0,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.7675114274024963,
+              0.0,
+              -0.759522557258606
+            ],
+            [
+              0.9543242454528809,
+              1.782844066619873,
+              1.0041816234588623
+            ]
+          ],
+          "id": "hum_11_chair_spin",
+          "title": "Spin wooden chair",
+          "kind": "Spin",
+          "default_cam": "follow",
+          "azimuth": -45,
+          "thumb": "media/viewer/thumbs/hum_11_chair_spin.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 81,
+          "duration": 5.4,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.2608264088630676,
+              0.0,
+              -0.4383012652397156
+            ],
+            [
+              30.511837005615234,
+              1.8211685419082642,
+              11.033891677856445
+            ]
+          ],
+          "id": "hum_12_soccer_kick",
+          "title": "Kick soccer ball",
+          "kind": "Football",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/hum_12_soccer_kick.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 500,
+          "duration": 33.33,
+          "n_robot": 52,
+          "n_obj": 2,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.429366111755371,
+              0.0,
+              -1.7000000476837158
+            ],
+            [
+              2.4210639595985413,
+              2.7000000953674315,
+              1.7000000476837158
+            ]
+          ],
+          "id": "hum_13_mop",
+          "title": "Floor mopping",
+          "kind": "Tool use",
+          "default_cam": "follow",
+          "azimuth": 112,
+          "thumb": "media/viewer/thumbs/hum_13_mop.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 177,
+          "duration": 11.8,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.2856292724609375,
+              0.0,
+              -0.012568098492920399
+            ],
+            [
+              0.20999999344348907,
+              2.1574455022811887,
+              0.29667776823043823
+            ]
+          ],
+          "id": "hum_14_yogamat",
+          "title": "Yoga mat on shoulder",
+          "kind": "Whole-body carry",
+          "default_cam": "follow",
+          "azimuth": -45,
+          "thumb": "media/viewer/thumbs/hum_14_yogamat.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 131,
+          "duration": 8.73,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.7652539014816284,
+              0.0,
+              -2.520287275314331
+            ],
+            [
+              2.854064702987671,
+              2.2096959352493286,
+              0.1660148650407791
+            ]
+          ],
+          "id": "hum_15_throw",
+          "title": "Tennis ball overhand throw",
+          "kind": "Throw",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/hum_15_throw.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 150,
+          "duration": 10.0,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.3684396743774414,
+              0.0,
+              -4.839280128479004
+            ],
+            [
+              0.8422583937644958,
+              3.6499998569488525,
+              0.4670467972755432
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 5.2,
+              "elevation": 0.04
+            }
+          },
+          "id": "hum_16_basketball",
+          "title": "Basketball jump shot",
+          "kind": "Basketball",
+          "default_cam": "follow",
+          "azimuth": 64,
+          "thumb": "media/viewer/thumbs/hum_16_basketball.jpg"
+        },
+        {
+          "robot": "smplx",
+          "fps": 15.0,
+          "frames": 154,
+          "duration": 10.27,
+          "n_robot": 52,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.0993623733520508,
+              0.0,
+              -2.489315986633301
+            ],
+            [
+              0.23795875906944275,
+              1.8456082344055176,
+              0.15152102708816528
+            ]
+          ],
+          "id": "hum_17_undertable",
+          "title": "Pick ball under table",
+          "kind": "Kneel and pick",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/hum_17_undertable.jpg"
+        }
+      ]
+    },
+    "g1": {
+      "label": "G1 + Revo2",
+      "clips": [
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 450,
+          "duration": 18.0,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.009484854526817799,
+              0.0,
+              -0.6650879979133606
+            ],
+            [
+              3.225409984588623,
+              1.8815515995025636,
+              0.45181700587272644
+            ]
+          ],
+          "id": "g1_06_box_push",
+          "title": "Plastic box push on table",
+          "kind": "Push",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/g1_06_box_push.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 280,
+          "duration": 11.2,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.138982057571411,
+              0.0,
+              -0.1458464413881302
+            ],
+            [
+              2.5379984378814697,
+              1.8728354930877686,
+              0.8982240557670593
+            ]
+          ],
+          "id": "g1_22_box_pull",
+          "title": "Plastic box pull on floor",
+          "kind": "Pull",
+          "default_cam": "follow",
+          "azimuth": 77,
+          "thumb": "media/viewer/thumbs/g1_22_box_pull.jpg",
+          "thumb_at": 0.73
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 245,
+          "duration": 9.8,
+          "n_robot": 72,
+          "n_obj": 0,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.9832119941711426,
+              0.0,
+              -0.045111916959285736
+            ],
+            [
+              1.1754320859909058,
+              2.523079490661621,
+              0.7891606688499451
+            ]
+          ],
+          "id": "g1_07_stairs_walk",
+          "title": "Up the stairs",
+          "kind": "Terrain",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/g1_07_stairs_walk.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 862,
+          "duration": 34.48,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -3.8853414058685303,
+              0.0,
+              -0.6265488266944885
+            ],
+            [
+              1.9694900512695312,
+              2.3044711112976075,
+              5.771969795227051
+            ]
+          ],
+          "id": "g1_08_stairs_carry",
+          "title": "Water bottle over stairs",
+          "kind": "Carry on terrain",
+          "default_cam": "follow",
+          "azimuth": 90,
+          "thumb": "media/viewer/thumbs/g1_08_stairs_carry.jpg",
+          "thumb_at": 0.45
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 721,
+          "duration": 28.84,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.2823439836502075,
+              0.0,
+              -2.5251200199127197
+            ],
+            [
+              5.7935099601745605,
+              2.5588589668273927,
+              0.25013428926467896
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 3.4
+            }
+          },
+          "id": "g1_21_stairs_pick",
+          "title": "Banana from stairs to table",
+          "kind": "Pick and place on terrain",
+          "default_cam": "follow",
+          "azimuth": 51,
+          "thumb": "media/viewer/thumbs/g1_21_stairs_pick.jpg",
+          "thumb_at": 0.242
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 1177,
+          "duration": 47.08,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.014360133558511734,
+              0.0,
+              -0.3241245746612549
+            ],
+            [
+              2.939349889755249,
+              1.8830718755722047,
+              1.3280197381973267
+            ]
+          ],
+          "id": "g1_10_chair_sit",
+          "title": "Pull out chair and sit",
+          "kind": "Sit",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/g1_10_chair_sit.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 503,
+          "duration": 20.12,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.49126023054122925,
+              0.0,
+              -1.16600501537323
+            ],
+            [
+              0.8750555515289307,
+              1.8787182331085206,
+              1.4112029075622559
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 2.7
+            }
+          },
+          "id": "g1_11_chair_spin",
+          "title": "Spin wooden chair",
+          "kind": "Spin",
+          "default_cam": "follow",
+          "azimuth": -140,
+          "thumb": "media/viewer/thumbs/g1_11_chair_spin.jpg",
+          "thumb_at": 0.537
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 243,
+          "duration": 9.72,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.015979051589966,
+              0.0,
+              -2.8376400470733643
+            ],
+            [
+              3.9871599674224854,
+              1.9837857246398927,
+              1.1516828536987305
+            ]
+          ],
+          "id": "g1_12_soccer_kick",
+          "title": "Kick into a goal",
+          "kind": "Football",
+          "default_cam": "follow",
+          "azimuth": -125,
+          "thumb": "media/viewer/thumbs/g1_12_soccer_kick.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 836,
+          "duration": 33.44,
+          "n_robot": 72,
+          "n_obj": 2,
+          "has_props": true,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -2.0500000417232513
+            ],
+            [
+              6.8018739223480225,
+              2.599999952316284,
+              1.3500000536441803
+            ]
+          ],
+          "id": "g1_13_mop",
+          "title": "Floor mopping",
+          "kind": "Tool use",
+          "default_cam": "follow",
+          "azimuth": 112,
+          "thumb": "media/viewer/thumbs/g1_13_mop.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 835,
+          "duration": 33.4,
+          "n_robot": 72,
+          "n_obj": 2,
+          "has_props": true,
+          "bounds": [
+            [
+              4.903879258222332e-08,
+              0.0,
+              -0.6969392895698547
+            ],
+            [
+              3.455282688140869,
+              1.9699235677719116,
+              3.5978026390075684
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 2.9,
+              "elevation": 0.3
+            }
+          },
+          "id": "g1_24_vacuum",
+          "title": "Vacuum pulled across the floor",
+          "kind": "Tool use",
+          "default_cam": "follow",
+          "azimuth": 125,
+          "thumb": "media/viewer/thumbs/g1_24_vacuum.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 1088,
+          "duration": 43.52,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.016491254791617393,
+              0.0,
+              -0.05430804193019867
+            ],
+            [
+              2.2299041748046875,
+              1.9865864634513855,
+              4.579087257385254
+            ]
+          ],
+          "id": "g1_14_yogamat",
+          "title": "Yoga mat on shoulder",
+          "kind": "Whole-body carry",
+          "default_cam": "follow",
+          "azimuth": -45,
+          "thumb": "media/viewer/thumbs/g1_14_yogamat.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 292,
+          "duration": 11.68,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -3.6559898853302
+            ],
+            [
+              2.813889980316162,
+              1.8699081897735597,
+              0.09546960145235062
+            ]
+          ],
+          "camera": {
+            "overview": {
+              "radius": 5.3,
+              "elevation": 0.4
+            }
+          },
+          "id": "g1_15_throw",
+          "title": "Tennis ball overhand throw",
+          "kind": "Throw",
+          "default_cam": "overview",
+          "azimuth": -5,
+          "thumb": "media/viewer/thumbs/g1_15_throw.jpg",
+          "thumb_at": 0.845
+        },
+        {
+          "robot": "g1",
+          "fps": 50.0,
+          "frames": 375,
+          "duration": 7.5,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -0.2325499951839447
+            ],
+            [
+              7.379380226135254,
+              2.4581032752990724,
+              0.3306376039981842
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 5.0,
+              "elevation": 0.2
+            }
+          },
+          "id": "g1_16_basketball",
+          "title": "Run, dribble and jump shot",
+          "kind": "Basketball",
+          "default_cam": "follow",
+          "azimuth": 75,
+          "thumb": "media/viewer/thumbs/g1_16_basketball.jpg",
+          "thumb_at": 0.35
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 323,
+          "duration": 12.92,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.6739221811294556,
+              0.0,
+              -0.438306987285614
+            ],
+            [
+              1.3733199834823608,
+              1.8726001739501954,
+              0.5987750291824341
+            ]
+          ],
+          "id": "g1_17_undertable",
+          "title": "Pick ball under table",
+          "kind": "Kneel and pick",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/g1_17_undertable.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 265,
+          "duration": 10.6,
+          "n_robot": 72,
+          "n_obj": 0,
+          "has_props": true,
+          "bounds": [
+            [
+              -5.430123329162598,
+              0.0,
+              -0.9951160550117493
+            ],
+            [
+              0.07003695517778397,
+              2.283906435966492,
+              6.712989807128906
+            ]
+          ],
+          "id": "g1_18_parkour",
+          "title": "Obstacle vault course",
+          "kind": "Parkour",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/g1_18_parkour.jpg"
+        },
+        {
+          "robot": "g1",
+          "fps": 25.0,
+          "frames": 574,
+          "duration": 22.96,
+          "n_robot": 72,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.01792411506175995,
+              0.0,
+              -3.9949378967285156
+            ],
+            [
+              4.12624454498291,
+              1.9791488170623779,
+              0.6189712946480804
+            ]
+          ],
+          "id": "g1_23_handover",
+          "title": "Mug handed over mid-walk",
+          "kind": "Handover",
+          "default_cam": "follow",
+          "azimuth": -95,
+          "thumb": "media/viewer/thumbs/g1_23_handover.jpg"
+        }
+      ]
+    },
+    "h2": {
+      "label": "H2 + Sharpa Wave",
+      "clips": [
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 647,
+          "duration": 25.88,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.08675292134284973,
+              0.0,
+              -1.0106145004489275
+            ],
+            [
+              3.5746249361933997,
+              1.9698272943496704,
+              0.28204345703125
+            ]
+          ],
+          "id": "h2_19_inhand_spin",
+          "title": "Cube spun 180\u00b0 on the palm",
+          "kind": "In-hand manipulation",
+          "default_cam": "hand",
+          "azimuth": 45,
+          "thumb": "media/viewer/thumbs/h2_19_inhand_spin.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 550,
+          "duration": 22.0,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.08792024105787277,
+              0.0,
+              -1.0525001970681886
+            ],
+            [
+              3.6996510493809516,
+              1.9703971147537231,
+              0.2821783423423767
+            ]
+          ],
+          "id": "h2_20_inhand_shift",
+          "title": "Bar finger-gaiting",
+          "kind": "In-hand manipulation",
+          "default_cam": "hand",
+          "azimuth": 45,
+          "thumb": "media/viewer/thumbs/h2_20_inhand_shift.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 327,
+          "duration": 13.08,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -0.6130169639654918
+            ],
+            [
+              3.4184237739645535,
+              2.2002477169036863,
+              0.48159015390127224
+            ]
+          ],
+          "id": "h2_06_box_push",
+          "title": "Crate push on table",
+          "kind": "Push",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/h2_06_box_push.jpg",
+          "thumb_at": 0.62
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 683,
+          "duration": 27.32,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.006242218427360058,
+              0.0,
+              -0.5122929960048441
+            ],
+            [
+              3.3850727073662634,
+              2.220002722740173,
+              0.6649564017177763
+            ]
+          ],
+          "id": "h2_23_crate_pull",
+          "title": "Crate pull on table",
+          "kind": "Pull",
+          "default_cam": "follow",
+          "azimuth": -55,
+          "thumb": "media/viewer/thumbs/h2_23_crate_pull.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 243,
+          "duration": 9.72,
+          "n_robot": 88,
+          "n_obj": 0,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.27354097366333,
+              0.0,
+              -0.10424967855215073
+            ],
+            [
+              1.4072988033294678,
+              3.1516581535339356,
+              0.8648667335510254
+            ]
+          ],
+          "id": "h2_07_stairs_walk",
+          "title": "Up the stairs",
+          "kind": "Terrain",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/h2_07_stairs_walk.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 904,
+          "duration": 36.16,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -6.99629020690918,
+              0.0,
+              -4.653900146484375
+            ],
+            [
+              2.5334200859069824,
+              2.9192176818847657,
+              1.3847999572753906
+            ]
+          ],
+          "id": "h2_08_stairs_carry",
+          "title": "Bowl over stairs",
+          "kind": "Carry on terrain",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/h2_08_stairs_carry.jpg",
+          "thumb_at": 0.45
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 616,
+          "duration": 24.64,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.8182818293571472,
+              0.0,
+              -4.320849895477295
+            ],
+            [
+              5.339000225067139,
+              3.397708511352539,
+              0.5166559219360352
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 4.2
+            }
+          },
+          "id": "h2_21_stairs_pick",
+          "title": "Banana from stairs to table",
+          "kind": "Pick and place on terrain",
+          "default_cam": "follow",
+          "azimuth": 2,
+          "thumb": "media/viewer/thumbs/h2_21_stairs_pick.jpg",
+          "thumb_at": 0.294
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 1145,
+          "duration": 45.8,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.011237604543566704,
+              0.0,
+              -0.35023245215415955
+            ],
+            [
+              3.5728800296783447,
+              2.414293622970581,
+              1.4742252826690674
+            ]
+          ],
+          "id": "h2_10_chair_sit",
+          "title": "Pull out chair and sit",
+          "kind": "Sit",
+          "default_cam": "follow",
+          "azimuth": -50,
+          "thumb": "media/viewer/thumbs/h2_10_chair_sit.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 627,
+          "duration": 25.08,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.17177198827266693,
+              0.0,
+              -1.835726261138916
+            ],
+            [
+              3.137171745300293,
+              2.423746681213379,
+              -0.13769103586673737
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 3.4
+            }
+          },
+          "id": "h2_11_chair_spin",
+          "title": "Spin wooden chair",
+          "kind": "Spin",
+          "default_cam": "follow",
+          "azimuth": -10,
+          "thumb": "media/viewer/thumbs/h2_11_chair_spin.jpg",
+          "thumb_at": 0.525
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 254,
+          "duration": 10.16,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -2.7282779216766357,
+              0.0,
+              -5.115829944610596
+            ],
+            [
+              5.314350128173828,
+              2.4678228855133058,
+              1.5498554706573486
+            ]
+          ],
+          "id": "h2_12_soccer_kick",
+          "title": "Kick into a goal",
+          "kind": "Football",
+          "default_cam": "follow",
+          "azimuth": -125,
+          "thumb": "media/viewer/thumbs/h2_12_soccer_kick.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 706,
+          "duration": 28.24,
+          "n_robot": 88,
+          "n_obj": 2,
+          "has_props": true,
+          "bounds": [
+            [
+              -1.2000000476837158,
+              0.0,
+              -0.040418416261672974
+            ],
+            [
+              3.5121371746063232,
+              2.209965896606445,
+              0.41857942938804626
+            ]
+          ],
+          "id": "h2_13_mop",
+          "title": "Floor mopping",
+          "kind": "Tool use",
+          "default_cam": "follow",
+          "azimuth": 78,
+          "thumb": "media/viewer/thumbs/h2_13_mop.jpg"
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 372,
+          "duration": 14.88,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              0.0001655630039749667,
+              0.0,
+              -0.0025850245729088783
+            ],
+            [
+              7.654690742492676,
+              2.229667019844055,
+              1.803556203842163
+            ]
+          ],
+          "id": "h2_14_yogamat",
+          "title": "Yoga mat on shoulder",
+          "kind": "Whole-body carry",
+          "default_cam": "follow",
+          "azimuth": -45,
+          "thumb": "media/viewer/thumbs/h2_14_yogamat.jpg",
+          "thumb_at": 0.56
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 566,
+          "duration": 22.64,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.004411788657307625,
+              0.0,
+              -0.33673761337899233
+            ],
+            [
+              3.7986357686377854,
+              2.223031711578369,
+              4.240636918322746
+            ]
+          ],
+          "id": "h2_24_handover",
+          "title": "Baton passed hand to hand mid-walk",
+          "kind": "Handover",
+          "default_cam": "follow",
+          "azimuth": 40,
+          "thumb": "media/viewer/thumbs/h2_24_handover.jpg",
+          "thumb_at": 0.545
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 470,
+          "duration": 18.8,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.006059087347239256,
+              0.0,
+              -0.4083084166049957
+            ],
+            [
+              3.55946683883667,
+              2.222934556007385,
+              0.39546337723731995
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 4.6,
+              "elevation": 0.26
+            }
+          },
+          "id": "h2_25_clothesstand_drag",
+          "title": "Clothes stand tilted and dragged",
+          "kind": "Drag",
+          "default_cam": "follow",
+          "azimuth": 75,
+          "thumb": "media/viewer/thumbs/h2_25_clothesstand_drag.jpg",
+          "thumb_at": 0.6
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 299,
+          "duration": 11.96,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              0.0,
+              0.0,
+              -0.44332700967788696
+            ],
+            [
+              3.0523500442504883,
+              2.399778461456299,
+              3.8725900650024414
+            ]
+          ],
+          "camera": {
+            "overview": {
+              "radius": 5.6,
+              "elevation": 0.42
+            }
+          },
+          "id": "h2_15_throw",
+          "title": "Tennis ball overhand throw",
+          "kind": "Throw",
+          "default_cam": "overview",
+          "azimuth": 150,
+          "thumb": "media/viewer/thumbs/h2_15_throw.jpg",
+          "thumb_at": 0.832
+        },
+        {
+          "robot": "h2",
+          "fps": 25.0,
+          "frames": 112,
+          "duration": 4.48,
+          "n_robot": 88,
+          "n_obj": 1,
+          "has_props": true,
+          "bounds": [
+            [
+              -0.2516616880893707,
+              0.0,
+              -0.31207817337720534
+            ],
+            [
+              4.0556047885455895,
+              2.885034370422363,
+              0.41825246810913086
+            ]
+          ],
+          "camera": {
+            "follow": {
+              "radius": 4.4,
+              "elevation": 0.22
+            }
+          },
+          "id": "h2_22_catch",
+          "title": "Catch a thrown tennis ball",
+          "kind": "Catch",
+          "default_cam": "follow",
+          "azimuth": 150,
+          "thumb": "media/viewer/thumbs/h2_22_catch.jpg"
+        }
+      ]
+    },
+    "long": {
+      "label": "Long horizon examples",
+      "clips": [
+        {
+          "robot": "g1",
+          "fps": 12.5,
+          "frames": 1018,
+          "duration": 81.36,
+          "n_robot": 72,
+          "n_obj": 2,
+          "has_props": true,
+          "bounds": [
+            [
+              -10.001830101013184,
+              0.0,
+              -1.415108323097229
+            ],
+            [
+              4.6325907707214355,
+              1.7641668319702148,
+              6.0883893966674805
+            ]
+          ],
+          "id": "lh_delivery",
+          "title": "Take-out from a locker to a guest's table",
+          "kind": "Food delivery",
+          "default_cam": "path",
+          "azimuth": -40,
+          "thumb": "media/viewer/thumbs/lh_delivery.jpg",
+          "thumb_at": 0.25,
+          "scene": {
+            "splat": "media/viewer/clips/lh_delivery_scene.spz",
+            "vfov": 46.8,
+            "background": "#dfe5ec",
+            "ceiling": 2.45,
+            "shadow": [
+              [
+                -3.95,
+                1.04,
+                -1.75,
+                7.6,
+                0.0
+              ],
+              [
+                -14.5,
+                -3.95,
+                -1.75,
+                7.6,
+                0.13
+              ]
+            ],
+            "follow": {
+              "radius": 3.0,
+              "elevation": 0.5
+            },
+            "overview": {
+              "radius": 13.0,
+              "elevation": 0.95
+            },
+            "splats": 1000000,
+            "origin": [
+              -6.6,
+              0.0,
+              2.92
+            ]
+          }
+        },
+        {
+          "robot": "g1",
+          "fps": 12.5,
+          "frames": 2378,
+          "duration": 190.16,
+          "n_robot": 72,
+          "n_obj": 2,
+          "has_props": true,
+          "bounds": [
+            [
+              -10.795342445373535,
+              0.0,
+              -6.272192001342773
+            ],
+            [
+              -2.988398313522339,
+              1.4991044998168945,
+              -0.6512749791145325
+            ]
+          ],
+          "id": "lh_mop",
+          "title": "Mop the balcony, the bathroom and the kitchen",
+          "kind": "Household chore",
+          "default_cam": "path",
+          "azimuth": -60,
+          "thumb": "media/viewer/thumbs/lh_mop.jpg",
+          "thumb_at": 0.763,
+          "scene": {
+            "splat": "media/viewer/clips/lh_mop_scene.spz",
+            "vfov": 46.8,
+            "background": "#e4e6e9",
+            "ceiling": 2.25,
+            "shadow": [
+              [
+                -11.25,
+                -9.93,
+                -5.6,
+                -0.25,
+                -0.045
+              ],
+              [
+                -9.93,
+                -1.5,
+                -9.2,
+                1.0,
+                0.0
+              ]
+            ],
+            "follow": {
+              "radius": 3.0,
+              "elevation": 0.62
+            },
+            "overview": {
+              "radius": 12.5,
+              "elevation": 1.0
+            },
+            "splats": 1000000,
+            "origin": [
+              -6.72,
+              0.0,
+              -4.1
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

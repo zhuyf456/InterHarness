@@ -1,0 +1,252 @@
+{
+ "hum_12_soccer_kick": {
+  "src": "media/viewer/previews/hum_12_soccer_kick.mp4",
+  "seconds": 5.35,
+  "speed": 1
+ },
+ "g1_10_chair_sit": {
+  "src": "media/viewer/previews/g1_10_chair_sit.mp4",
+  "seconds": 8.9,
+  "speed": 5.27
+ },
+ "hum_19_inhand_flip270": {
+  "src": "media/viewer/previews/hum_19_inhand_flip270.mp4",
+  "seconds": 6.7,
+  "speed": 3.07
+ },
+ "hum_20_inhand_translate": {
+  "src": "media/viewer/previews/hum_20_inhand_translate.mp4",
+  "seconds": 6.6,
+  "speed": 2.92
+ },
+ "hum_06_box_push": {
+  "src": "media/viewer/previews/hum_06_box_push.mp4",
+  "seconds": 6.05,
+  "speed": 2.05
+ },
+ "hum_07_stairs_walk": {
+  "src": "media/viewer/previews/hum_07_stairs_walk.mp4",
+  "seconds": 5.65,
+  "speed": 1.37
+ },
+ "hum_08_stairs_carry": {
+  "src": "media/viewer/previews/hum_08_stairs_carry.mp4",
+  "seconds": 7.3,
+  "speed": 3.77
+ },
+ "hum_21_stairs_pick": {
+  "src": "media/viewer/previews/hum_21_stairs_pick.mp4",
+  "seconds": 6.9,
+  "speed": 3.28
+ },
+ "hum_09_balance_beam": {
+  "src": "media/viewer/previews/hum_09_balance_beam.mp4",
+  "seconds": 5.45,
+  "speed": 1.04
+ },
+ "hum_10_chair_sit": {
+  "src": "media/viewer/previews/hum_10_chair_sit.mp4",
+  "seconds": 9.5,
+  "speed": 5.67
+ },
+ "hum_11_chair_spin": {
+  "src": "media/viewer/previews/hum_11_chair_spin.mp4",
+  "seconds": 5.9,
+  "speed": 1.85
+ },
+ "hum_13_mop": {
+  "src": "media/viewer/previews/hum_13_mop.mp4",
+  "seconds": 7.75,
+  "speed": 4.28
+ },
+ "hum_14_yogamat": {
+  "src": "media/viewer/previews/hum_14_yogamat.mp4",
+  "seconds": 6,
+  "speed": 1.96
+ },
+ "hum_15_throw": {
+  "src": "media/viewer/previews/hum_15_throw.mp4",
+  "seconds": 5.7,
+  "speed": 1.51
+ },
+ "hum_16_basketball": {
+  "src": "media/viewer/previews/hum_16_basketball.mp4",
+  "seconds": 5.85,
+  "speed": 1.7
+ },
+ "hum_17_undertable": {
+  "src": "media/viewer/previews/hum_17_undertable.mp4",
+  "seconds": 5.85,
+  "speed": 1.74
+ },
+ "g1_06_box_push": {
+  "src": "media/viewer/previews/g1_06_box_push.mp4",
+  "seconds": 6.5,
+  "speed": 2.76
+ },
+ "g1_22_box_pull": {
+  "src": "media/viewer/previews/g1_22_box_pull.mp4",
+  "seconds": 5.95,
+  "speed": 1.88
+ },
+ "g1_07_stairs_walk": {
+  "src": "media/viewer/previews/g1_07_stairs_walk.mp4",
+  "seconds": 5.8,
+  "speed": 1.68
+ },
+ "g1_08_stairs_carry": {
+  "src": "media/viewer/previews/g1_08_stairs_carry.mp4",
+  "seconds": 7.85,
+  "speed": 4.38
+ },
+ "g1_21_stairs_pick": {
+  "src": "media/viewer/previews/g1_21_stairs_pick.mp4",
+  "seconds": 7.4,
+  "speed": 3.89
+ },
+ "g1_11_chair_spin": {
+  "src": "media/viewer/previews/g1_11_chair_spin.mp4",
+  "seconds": 6.65,
+  "speed": 3.01
+ },
+ "g1_12_soccer_kick": {
+  "src": "media/viewer/previews/g1_12_soccer_kick.mp4",
+  "seconds": 5.8,
+  "speed": 1.67
+ },
+ "g1_13_mop": {
+  "src": "media/viewer/previews/g1_13_mop.mp4",
+  "seconds": 7.8,
+  "speed": 4.29
+ },
+ "g1_14_yogamat": {
+  "src": "media/viewer/previews/g1_14_yogamat.mp4",
+  "seconds": 8.6,
+  "speed": 5.04
+ },
+ "g1_15_throw": {
+  "src": "media/viewer/previews/g1_15_throw.mp4",
+  "seconds": 5.95,
+  "speed": 1.95
+ },
+ "g1_16_basketball": {
+  "src": "media/viewer/previews/g1_16_basketball.mp4",
+  "seconds": 5.6,
+  "speed": 1.33
+ },
+ "g1_17_undertable": {
+  "src": "media/viewer/previews/g1_17_undertable.mp4",
+  "seconds": 6.05,
+  "speed": 2.12
+ },
+ "g1_18_parkour": {
+  "src": "media/viewer/previews/g1_18_parkour.mp4",
+  "seconds": 5.9,
+  "speed": 1.8
+ },
+ "h2_19_inhand_spin": {
+  "src": "media/viewer/previews/h2_19_inhand_spin.mp4",
+  "seconds": 7.15,
+  "speed": 3.61
+ },
+ "h2_20_inhand_shift": {
+  "src": "media/viewer/previews/h2_20_inhand_shift.mp4",
+  "seconds": 6.85,
+  "speed": 3.22
+ },
+ "h2_06_box_push": {
+  "src": "media/viewer/previews/h2_06_box_push.mp4",
+  "seconds": 6.1,
+  "speed": 2.14
+ },
+ "h2_07_stairs_walk": {
+  "src": "media/viewer/previews/h2_07_stairs_walk.mp4",
+  "seconds": 5.8,
+  "speed": 1.67
+ },
+ "h2_08_stairs_carry": {
+  "src": "media/viewer/previews/h2_08_stairs_carry.mp4",
+  "seconds": 8,
+  "speed": 4.51
+ },
+ "h2_21_stairs_pick": {
+  "src": "media/viewer/previews/h2_21_stairs_pick.mp4",
+  "seconds": 7.05,
+  "speed": 3.49
+ },
+ "h2_10_chair_sit": {
+  "src": "media/viewer/previews/h2_10_chair_sit.mp4",
+  "seconds": 8.8,
+  "speed": 5.19
+ },
+ "h2_11_chair_spin": {
+  "src": "media/viewer/previews/h2_11_chair_spin.mp4",
+  "seconds": 7.1,
+  "speed": 3.53
+ },
+ "h2_12_soccer_kick": {
+  "src": "media/viewer/previews/h2_12_soccer_kick.mp4",
+  "seconds": 5.85,
+  "speed": 1.73
+ },
+ "h2_13_mop": {
+  "src": "media/viewer/previews/h2_13_mop.mp4",
+  "seconds": 7.35,
+  "speed": 3.84
+ },
+ "h2_14_yogamat": {
+  "src": "media/viewer/previews/h2_14_yogamat.mp4",
+  "seconds": 6.25,
+  "speed": 2.38
+ },
+ "h2_15_throw": {
+  "src": "media/viewer/previews/h2_15_throw.mp4",
+  "seconds": 6,
+  "speed": 1.99
+ },
+ "lh_delivery": {
+  "src": "media/viewer/previews/lh_delivery.mp4",
+  "seconds": 11.8,
+  "speed": 6.91
+ },
+ "lh_mop": {
+  "src": "media/viewer/previews/lh_mop.mp4",
+  "seconds": 20.85,
+  "speed": 9.12
+ },
+ "h2_23_crate_pull": {
+  "src": "media/viewer/previews/h2_23_crate_pull.mp4",
+  "seconds": 7.25,
+  "speed": 3.75
+ },
+ "h2_22_catch": {
+  "src": "media/viewer/previews/h2_22_catch.mp4",
+  "seconds": 4.45,
+  "speed": 1
+ },
+ "hum_22_box_pull": {
+  "src": "media/viewer/previews/hum_22_box_pull.mp4",
+  "seconds": 6.05,
+  "speed": 2.08
+ },
+ "g1_24_vacuum": {
+  "src": "media/viewer/previews/g1_24_vacuum.mp4",
+  "seconds": 7.8,
+  "speed": 4.29
+ },
+ "g1_23_handover": {
+  "src": "media/viewer/previews/g1_23_handover.mp4",
+  "seconds": 6.9,
+  "speed": 3.32
+ },
+ "h2_25_clothesstand_drag": {
+  "src": "media/viewer/previews/h2_25_clothesstand_drag.mp4",
+  "seconds": 6.55,
+  "speed": 2.86
+ },
+ "h2_24_handover": {
+  "src": "media/viewer/previews/h2_24_handover.mp4",
+  "seconds": 6.9,
+  "speed": 3.28
+ }
+}

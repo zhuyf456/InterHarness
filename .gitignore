@@ -8,10 +8,8 @@ project_page_videos/
 tools/
 README.md
 
-# Unreferenced media, font, and vendor extras
+# Unreferenced media and font extras
 media/img/icon.png
 media/img/overview.jpg
 media/img/logo/
 fonts/BarlowCondensed-SemiBold.ttf
-vendor/three/addons/environments/RoomEnvironment.js
-vendor/three/addons/postprocessing/Pass.js

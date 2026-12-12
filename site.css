@@ -255,10 +255,8 @@ p { margin: 0 0 14px; }
 .stage-top { pointer-events: auto; cursor: grab; touch-action: pan-y; }   /* the topmost of the three: the axis can be pulled */
 .stage-top.off-axis { cursor: default; }   /* left of the axis there is nothing to pull */
 .stage.is-pulled .stage-top { cursor: grabbing; }
-.stage-fallback { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }   /* the paper's figure, on its own white */
-.stage > :not(.stage-cv):not(.stage-fallback) { position: absolute; left: 0; top: 0; margin: 0; }
-.scrolly:not(.ready) .stage > :not(.stage-fallback), .scrolly:not(.ready) .stack-ctrl { visibility: hidden; }
-.scrolly.nogl .stage-fallback { display: block; }   /* without WebGL: the paper's figure of the pipeline */
+.stage > :not(.stage-cv) { position: absolute; left: 0; top: 0; margin: 0; }
+.scrolly:not(.ready) .stage > *, .scrolly:not(.ready) .stack-ctrl { visibility: hidden; }
 .stage.narrow .chip, .stage.narrow .tile { display: none; }   /* no room for what the synthesis is given: the layers alone */
 /* the step that plays: a ring that fills as the step goes on, the step's name, typed in when it begins */
 .chip { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 30px; padding: 0 13px 0 9px; border-radius: 15px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: 700 12.5px/1 var(--display); letter-spacing: -0.005em; white-space: nowrap; overflow: hidden; transition: border-color 0.5s ease, box-shadow 0.5s ease; }

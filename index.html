@@ -87,7 +87,7 @@
           <figure class="tile" id="stack-tile-b" aria-hidden="true"><figcaption><i></i><b>Root path</b></figcaption></figure>
           <button type="button" class="lane" data-lane="1" style="--lc: var(--gold)" aria-pressed="false"><i>I</i><b>Grasp anchors</b><span>hand × object</span></button>
           <button type="button" class="lane" data-lane="2" style="--lc: var(--orange)" aria-pressed="false"><i>II</i><b>Body motion</b><span>3 controls → 29 joints</span></button>
-          <button type="button" class="lane" data-lane="3" style="--lc: var(--blue)" aria-pressed="false"><i>I+II</i><b>Synthetic HOI</b><span class="lane-key" aria-hidden="true"><span><i style="--c: var(--blue)"></i>Objects</span><span><i style="--c: var(--gold)"></i>Contact</span><span><i style="--c: var(--ink)"></i>Joints</span><span class="lane-speed"><i></i>Speed</span></span></button>
+          <button type="button" class="lane" data-lane="3" style="--lc: var(--blue)" aria-pressed="false"><i>I+II</i><span class="lane-key" aria-hidden="true"><span><i style="--c: var(--blue)"></i>Objects</span><span><i style="--c: var(--gold)"></i>Contact</span><span><i style="--c: var(--ink)"></i>Joints</span><span class="lane-speed"><i></i>Speed</span></span></button>
         </div>
         <div class="stack-ctrl">
           <div class="ctrl-g">
@@ -120,7 +120,6 @@
         </div>
         <div class="cap" data-cap="3" style="--lc: var(--blue)">
           <p class="cap-tag"><b>Combine</b><span>Aligned</span><span>8 steps</span><span>84 s</span></p>
-          <h3>Synthetic HOI</h3>
         </div>
       </div>
     </div>
@@ -129,7 +128,7 @@
       <canvas id="hero-canvas" aria-label="A G1 humanoid in a laundry room opens a washing machine, takes a plush toy from a rack and drops it into the drum, fetches a jug of detergent from the counter, unscrews its cap, pours it into the machine's drawer, and closes the drawer and the door"></canvas>
       <span class="curtain" aria-hidden="true"></span>
       <span class="wash" aria-hidden="true"></span>
-      <span class="badge" aria-hidden="true"><i></i>Synthesized · no teleoperation</span>
+      <span class="badge" aria-hidden="true"><i></i>Synthesized · robot-native</span>
       <button type="button" class="bigplay" id="hero-bigplay" aria-label="Play the demonstration"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.6v8.8a.4.4 0 0 0 .6.35l7-4.4a.4.4 0 0 0 0-.7l-7-4.4a.4.4 0 0 0-.6.35Z" fill="currentColor"/></svg></button>
       <div class="stepline" id="hero-step" aria-hidden="true"></div>
       <!-- the programme as a bar along the frame's bottom edge: Part I's anchors, then the eight steps; a click or a drag seeks -->

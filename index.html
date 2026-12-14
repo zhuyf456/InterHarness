@@ -37,7 +37,6 @@
   <nav class="desktop-nav" aria-label="Main navigation">
     <a href="#stack">Stack</a>
     <a href="#overview">Abstract</a>
-    <a href="#video">Video</a>
     <a href="#harness">Harness</a>
     <a href="#synth">Method</a>
     <a href="#results">Gallery</a>
@@ -45,6 +44,8 @@
     <a href="#datamap">Data map</a>
   </nav>
   <div class="header-actions">
+    <!-- the video stays on the page (under the abstract), so a play triangle where Paper has its arrow -->
+    <a class="nav-cta nav-video" href="#video">Video <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.2 8z" fill="currentColor"/></svg></a>
     <a class="nav-cta" href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
@@ -54,7 +55,6 @@
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
   <a href="#stack">Stack</a>
   <a href="#overview">Abstract</a>
-  <a href="#video">Video</a>
   <a href="#harness">Harness</a>
   <a href="#synth">Method</a>
   <a href="#results">Gallery</a>
@@ -182,16 +182,16 @@
       </dl>
     </div>
     <!-- the film (since 2026-12-14): a still and a play button that link to it on YouTube. A click puts YouTube's
-         player in their place (site.js), so nothing is fetched from YouTube before. The still is the 4 x 3 wall of
-         tasks at 1:56 in the film's master -->
+         player in their place (site.js), so nothing is fetched from YouTube before. The still is the film's title
+         card (promo_video/interharness_x_cover.png) -->
     <div class="ytv" id="video">
-      <p class="ytv-cap"><span>Video · 3 min, narrated</span><a href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
       <div class="ytv-box">
-        <a class="ytv-face" href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/9c_f5QGcMO0?autoplay=1&amp;rel=0" aria-label="Play the overview video (3 min, narrated)">
-          <img src="media/img/video-poster.webp?v=8fe32bef" alt="A still from the video: twelve synthesized humanoid demonstrations side by side, among them climbing stairs, a football, a chair, a basketball, a mop and boxes" width="1600" height="900" loading="lazy" decoding="async">
+        <a class="ytv-face" href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/9c_f5QGcMO0?autoplay=1&amp;rel=0" aria-label="Play the InterHarness overview video">
+          <img src="media/img/video-poster.webp?v=afde900c" alt="The video's title card: InterHarness, Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation, with the authors and their affiliations, over a dimmed laundry room" width="1600" height="900" loading="lazy" decoding="async">
           <span class="ytv-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.6v8.8a.4.4 0 0 0 .6.35l7-4.4a.4.4 0 0 0 0-.7l-7-4.4a.4.4 0 0 0-.6.35Z" fill="currentColor"/></svg></span>
         </a>
       </div>
+      <p class="ytv-cap"><a href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
     </div>
   </div>
 </section>

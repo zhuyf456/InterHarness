@@ -196,6 +196,23 @@
     });
   }
 
+  // ---- the video under the abstract: the still is a link to YouTube; a click puts YouTube's player in its place, so
+  // nothing is fetched from YouTube before. A click with a modifier key (a new tab, a new window) still follows the link
+  const face = $(document, ".ytv-face");
+  if (face) face.addEventListener("click", (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const f = document.createElement("iframe");
+    f.className = "ytv-frame";
+    f.src = face.dataset.embed;
+    f.title = "InterHarness — overview video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    face.replaceWith(f);
+    f.focus();   // the keyboard stays where it was
+  });
+
   // ---- the citation's Copy button
   const copy = $(document, ".cite .copy");
   if (copy) copy.addEventListener("click", async () => {

@@ -383,11 +383,11 @@ p { margin: 0 0 14px; }
 .ytv-face { position: absolute; inset: 0; display: block; outline: none; }
 .ytv-face img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s; }
 .ytv-play {
-  position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  position: absolute; right: 22px; bottom: 22px; display: grid; place-items: center; width: 48px; height: 48px;   /* in the corner, clear of the title card's text */
   border-radius: 50%; background: color-mix(in srgb, var(--bg) 62%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--ink); transition: background 0.25s, color 0.25s, box-shadow 0.25s;
 }
-.ytv-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.ytv-play svg { width: 22px; height: 22px; margin-left: 3px; }
 .ytv-face:hover img, .ytv-face:focus-visible img { transform: scale(1.03); filter: brightness(1.06); }
 .ytv-face:hover .ytv-play, .ytv-face:focus-visible .ytv-play { background: var(--accent); color: var(--on-color); box-shadow: none; }
 .ytv-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -810,8 +810,8 @@ footer .end { display: flex; align-items: center; justify-content: space-between
   .stats dd { font-size: 12.5px; }
   .ytv-cap { margin-top: 0; font-size: 13.5px; }
   .ytv-cap a { display: inline-block; padding: 12px 0; line-height: 20px; }   /* a finger's target: 44 px tall */
-  .ytv-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
-  .ytv-play svg { width: 24px; height: 24px; margin-left: 3px; }
+  .ytv-play { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+  .ytv-play svg { width: 18px; height: 18px; margin-left: 2px; }
   .figure { padding: 10px; }
   .gallery { padding: 40px 0 48px; }
 }

@@ -78,9 +78,6 @@ p { margin: 0 0 14px; }
   transition: border-color 0.2s, background 0.2s;
 }
 .pill:hover { border-color: var(--muted); background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.pill.primary { background: var(--accent); border-color: var(--accent); color: var(--on-color); }
-.pill.primary:hover { filter: brightness(1.1); background: var(--accent); }
-.pill svg { width: 16px; height: 16px; }
 
 /* ---- top navigation bar (fixed, frosted dark glass, active section highlight and mobile drawer) */
 .skip-link {
@@ -118,6 +115,9 @@ p { margin: 0 0 14px; }
 .nav-cta span { font-size: 16px; line-height: 1; color: var(--accent); transition: transform 0.2s; }
 .nav-cta:hover { color: var(--accent); }
 .nav-cta:hover span { transform: translate(2px, -2px); }
+.nav-cta.is-soon, .nav-cta.is-soon:hover, .nav-cta.is-soon span { color: var(--muted); cursor: default; }   /* Paper, until the paper is out */
+.nav-cta.is-soon { opacity: 0.7; }
+.nav-cta.is-soon:hover span { transform: none; }
 /* Video, before Paper: it stays on the page, so a small play triangle in the accent where Paper has its arrow, and no nudge */
 .nav-video { gap: 7px; }
 .nav-video svg { width: 11px; height: 11px; color: var(--accent); }
@@ -220,7 +220,7 @@ p { margin: 0 0 14px; }
 .title h1 { font-size: clamp(44px, 5.4vw, 84px); line-height: 1; font-weight: 800; letter-spacing: -0.045em; margin-bottom: 14px; }
 .title .subtitle { font: 700 clamp(18px, 1.7vw, 25px)/1.3 var(--display); letter-spacing: -0.01em; margin-bottom: 14px; }
 .title .authors { font-size: clamp(14.5px, 1.05vw, 16.5px); line-height: 1.6; margin-bottom: 6px; }
-.title .affils { color: var(--muted); font-size: clamp(12.5px, 0.88vw, 14px); line-height: 1.6; margin-bottom: 22px; }
+.title .affils { color: var(--muted); font-size: clamp(12.5px, 0.88vw, 14px); line-height: 1.6; margin-bottom: 0; }   /* the title block's last line since its buttons left (2026-12-15) */
 .authors span, .affils span { white-space: nowrap; }
 .authors a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 28%, transparent); text-underline-offset: 3px; }
 .authors a:hover, .authors a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
@@ -229,7 +229,6 @@ p { margin: 0 0 14px; }
 .title .pitch { color: var(--muted); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; margin-bottom: 20px; }
 .title .pitch b { font-weight: 800; }
 .title .tag { display: inline-block; margin-bottom: 14px; padding: 6px 11px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); font: 500 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
-.links { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ---- the docked layout, which is the one of HALO's first screen: the demonstration at 44 % and the stack at 56 %
    of 1360 px at the most, top to top, with air around; the frame is 16:9. The stack's stage is as tall as the frame
@@ -794,14 +793,12 @@ footer .end { display: flex; align-items: center; justify-content: space-between
   .title .subtitle { font-size: 17px; margin-bottom: 8px; }
   .title .pitch { display: none; }   /* the title carries the authors here; the overview is one scroll away */
   .title .authors { font-size: 14px; line-height: 1.5; margin-bottom: 4px; }
-  .title .affils { font-size: 11.5px; line-height: 1.5; margin-bottom: 16px; }
+  .title .affils { font-size: 11.5px; line-height: 1.5; margin-bottom: 0; }
   .affils i { display: none; }   /* the lines wrap here, so the affiliations are set apart by space instead of dots */
   .affils span { margin-right: 6px; }
   .title .tag { margin-bottom: 8px; }
   .scrollhint { bottom: 12px; }
   .scrollhint span { display: none; }
-  .links { gap: 8px; }
-  .links .pill { padding: 9px 13px; font-size: 14px; }
   .overview { --ov-pad: 40px; padding-bottom: 24px; }
   .about { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

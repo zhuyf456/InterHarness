@@ -198,8 +198,8 @@
   }
 
   // ---- the overview's two tabs, Video (first) and Abstract: a click, or the arrow keys, Home and End on the focused
-  // tab, show its panel and hide the other. A link to #video or #abstract (the header's Video, the title's Video
-  // button, an address) opens its tab before the page jumps there. Leaving Video pauses the player, if it plays: the
+  // tab, show its panel and hide the other. A link to #video or #abstract (the header's Video, an address) opens
+  // its tab before the page jumps there. Leaving Video pauses the player, if it plays: the
   // embed takes commands by postMessage (enablejsapi=1), so it keeps its place for when the visitor comes back
   const ovTabs = [...document.querySelectorAll(".ov-tabs [role=tab]")];
   const showOv = (tab, focus) => {

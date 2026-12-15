@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0b0d">
 <title>InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation</title>
 <meta name="description" content="InterHarness is a simulation harness in which a coding agent writes each humanoid loco-manipulation task as a program over a growing library of reusable skills, synthesizing whole-body dexterous data on the robot's own body without a human demonstration. Executable checks, extended by every critique of a rendered rollout, keep only the sequences that pass. Tech Report 2026.">
-<meta name="author" content="Yufei Zhu, Runyi Yu, Yinhuai Wang, Xingyu Chen, Tao Huang, Mengyang Li, Yushi Du, Qifeng Chen, Ruoli Dai, Yuexin Ma, Lei Han">
+<meta name="author" content="Yufei Zhu, Runyi Yu, Yinhuai Wang, Xingyu Chen, Tao Huang, Mengyang Li, Yushi Du, Qifeng Chen, Ping Tan, Ruoli Dai, Yuexin Ma, Lei Han">
 <link rel="icon" href="media/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="method.css">
@@ -46,7 +46,9 @@
   <div class="header-actions">
     <!-- the video stays on the page (the Overview's Video tab), so a play triangle where Paper has its arrow -->
     <a class="nav-cta nav-video" href="#video">Video <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.2 8z" fill="currentColor"/></svg></a>
-    <a class="nav-cta" href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
+    <!-- the paper is not out yet: Paper is greyed and leads nowhere (no href) until it is; then give it back
+         href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener" and drop is-soon, aria-disabled and title -->
+    <a class="nav-cta is-soon" aria-disabled="true" title="Paper coming soon">Paper <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
     </button>
@@ -145,19 +147,13 @@
              Mengyang Li has none yet -->
         <p class="authors">
           <span><a href="https://scholar.google.com/citations?user=iW7y9CAAAAAJ" target="_blank" rel="noopener">Yufei Zhu</a><sup>1,2</sup></span>, <span><a href="https://ingrid789.github.io/IngridYu/" target="_blank" rel="noopener">Runyi Yu</a><sup>3†</sup></span>, <span><a href="https://wyhuai.github.io/info/" target="_blank" rel="noopener">Yinhuai Wang</a><sup>3</sup></span>, <span><a href="https://cybercal.github.io/" target="_blank" rel="noopener">Xingyu Chen</a><sup>1,4</sup></span>, <span><a href="https://taohuang13.github.io/" target="_blank" rel="noopener">Tao Huang</a><sup>1,5</sup></span>,
-          <span>Mengyang Li<sup>2</sup></span>, <span><a href="https://yushi-du.github.io/" target="_blank" rel="noopener">Yushi Du</a><sup>6</sup></span>, <span><a href="https://cqf.io/" target="_blank" rel="noopener">Qifeng Chen</a><sup>3</sup></span>, <span><a href="https://www.linkedin.com/in/tristan-ruoli-dai-b2369330/" target="_blank" rel="noopener">Ruoli Dai</a><sup>1</sup></span>, <span><a href="http://yuexinma.me/" target="_blank" rel="noopener">Yuexin Ma</a><sup>2†</sup></span>, <span><a href="https://www.leihan.org/" target="_blank" rel="noopener">Lei Han</a><sup>1†</sup></span>
+          <span>Mengyang Li<sup>2</sup></span>, <span><a href="https://yushi-du.github.io/" target="_blank" rel="noopener">Yushi Du</a><sup>6</sup></span>, <span><a href="https://cqf.io/" target="_blank" rel="noopener">Qifeng Chen</a><sup>3</sup></span>, <span><a href="https://pingtan.people.ust.hk/" target="_blank" rel="noopener">Ping Tan</a><sup>3</sup></span>, <span><a href="https://www.linkedin.com/in/tristan-ruoli-dai-b2369330/" target="_blank" rel="noopener">Ruoli Dai</a><sup>1</sup></span>, <span><a href="http://yuexinma.me/" target="_blank" rel="noopener">Yuexin Ma</a><sup>2†</sup></span>, <span><a href="https://www.leihan.org/" target="_blank" rel="noopener">Lei Han</a><sup>1†</sup></span>
         </p>
         <p class="affils">
           <span><sup>1</sup>Noitom Robotics</span> <i>·</i> <span><sup>2</sup>ShanghaiTech</span> <i>·</i> <span><sup>3</sup>HKUST</span> <i>·</i> <span><sup>4</sup>HKUST-GZ</span><br>
           <span><sup>5</sup>SJTU</span> <i>·</i> <span><sup>6</sup>HKU</span><br>
           <span><sup>†</sup>Co-corresponding authors</span>
         </p>
-        <div class="links">
-          <!-- the paper is served from this folder; swap the href for the arXiv link once there is one -->
-          <a class="pill primary" href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Paper</a>
-          <a class="pill" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.2 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Video</a>
-          <a class="pill" href="#synth">Method</a>
-        </div>
       </div>
     </div>
     <div class="scrollhint" aria-hidden="true"><span>Scroll</span><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>

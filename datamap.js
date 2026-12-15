@@ -16,7 +16,7 @@
 // With reduced motion: no fly-in, no drift, no ring or pulse, and the colours change at once.
 //
 // Its colours are the page's (palette.js reads them from site.css): the paper's blue, gold, orange and green, the
-// robot's points' teal and red, the rose, and three of the map's own (--dm-*). COLOURS says which label wears which;
+// robot's points' teal and red, the rose, and four of the map's own (--dm-*). COLOURS says which label wears which;
 // a label it does not know (a later dataset) takes the first colour its field does not use yet.
 import { rgb } from "./palette.js";
 
@@ -24,16 +24,16 @@ const COLOURS = {
   interaction: {
     "Tabletop pick-and-place": "--blue", "Shelf / cabinet pick-and-place": "--gold", "Floor pick-up": "--green",
     "Handover": "--dm-magenta", "Use / reorient": "--rwrist", "Two-hand carry": "--orange", "Hug": "--rose",
-    "Furniture carry": "--dm-white", "Push / kick": "--lwrist", "Vacuum and mop": "--dm-purple",
+    "Furniture carry": "--dm-white", "Push / kick": "--lwrist", "Vacuum and mop": "--dm-purple", "Drag / pull": "--dm-mint",
   },
   category: {
     "Kitchen and food": "--gold", "Tools and household": "--rwrist", "Electronics": "--blue", "Toys and figures": "--dm-white",
-    "Geometric shapes": "--dm-magenta", "Boxes and bags": "--orange", "Furniture": "--lwrist",
+    "Geometric shapes": "--dm-magenta", "Boxes and bags": "--orange", "Furniture": "--lwrist", "Sports gear": "--green",
   },
-  size: { "Small objects": "--blue", "Large objects": "--gold" },
+  size: { "Small objects": "--blue", "Large objects": "--gold", "Medium objects": "--green" },
   hands: { "Right hand": "--blue", "Both hands": "--gold", "Left hand": "--lwrist", "No hand (kicked)": "--orange" },
 };
-const SPARE = ["--blue", "--gold", "--orange", "--lwrist", "--rwrist", "--green", "--dm-purple", "--rose", "--dm-white", "--dm-magenta"];
+const SPARE = ["--blue", "--gold", "--orange", "--lwrist", "--rwrist", "--green", "--dm-purple", "--rose", "--dm-white", "--dm-magenta", "--dm-mint"];
 const OTHER = "--grey";
 const DATA = "media/datamap/points.json";
 const TAU = Math.PI * 2;

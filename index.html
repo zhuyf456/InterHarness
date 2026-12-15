@@ -586,7 +586,7 @@
   </div>
 </section>
 
-<!-- dataset map (2026-12-10, a first version while the dataset is still being organized): one point per synthesized
+<!-- dataset map (rebuilt 2026-12-15 from the official runs of that day): one point per synthesized
      rollout, placed by a t-SNE of contact-centred motion features, coloured by interaction, object, size or hands
      (datamap.js, a 2D canvas). The points are media/datamap/points.json, written by tools/build_datamap.py from the
      runs' folders; the numbers in the text are filled in from that file (data-dmap), these are only what shows until
@@ -594,7 +594,7 @@
 <section class="dmap" id="datamap" aria-labelledby="dmap-title">
   <div class="wide">
     <h2 id="dmap-title"><span class="sec-num">06 /</span> Dataset map</h2>
-    <p class="sec-sub"><span data-dmap="n">3,879</span> synthesized G1 + Revo2 rollouts, one point each: a t-SNE of contact-centred motion features<span class="dmap-hint"> · <span class="dmap-hint-mouse">hover over a point</span><span class="dmap-hint-touch">tap a point</span></span></p>
+    <p class="sec-sub"><span data-dmap="n">7,416</span> synthesized G1 + Revo2 rollouts, one point each: a t-SNE of contact-centred motion features<span class="dmap-hint"> · <span class="dmap-hint-mouse">hover over a point</span><span class="dmap-hint-touch">tap a point</span></span></p>
     <div class="dmap-modes" role="group" aria-label="Colour by">
       <span class="dmap-modes-l" aria-hidden="true">Colour by</span>
       <button type="button" data-dmap-mode="interaction" aria-pressed="true">Interaction</button>
@@ -611,7 +611,7 @@
       <div class="dmap-side">
         <p class="dmap-legend-h">Interaction</p>
         <ul class="dmap-legend" aria-label="Interaction"></ul>
-        <p class="dmap-note">A point is what happens around the object, not where the robot walks or for how long: per hand, whether it holds or pushes the object, where its palm is relative to the object and to the pelvis, how far its fingers close; the object's height, tilt and travel; the pelvis's height; the feet's distance to the object; each read at twelve moments aligned on the grasp and the release, and the object's size. PCA to <span data-dmap="pca">40</span> dimensions, then t-SNE (perplexity <span data-dmap="perplexity">30</span>). On average <span data-dmap="purity">82</span> % of a point's <span data-dmap="k">15</span> nearest neighbours share its interaction (<span data-dmap="shuffled">20</span> % with the labels shuffled); tabletop and shelf pick-and-place mix the most. Official runs as of <span data-dmap="made">2026-12-10</span>: the dataset is still being organized.</p>
+        <p class="dmap-note">Each point describes the interaction around the object, not the robot's path: hand contact, palm and finger pose, and the object's height, tilt and travel, read at twelve moments aligned on grasp and release. PCA to <span data-dmap="pca">40</span> dimensions, then t-SNE (perplexity <span data-dmap="perplexity">30</span>). <span data-dmap="purity">81</span> % of a point's <span data-dmap="k">15</span> nearest neighbours share its interaction (<span data-dmap="shuffled">20</span> % with labels shuffled). Verified runs as of <span data-dmap="made">2026-12-15</span>.</p>
       </div>
     </div>
   </div>

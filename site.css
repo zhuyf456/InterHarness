@@ -36,9 +36,9 @@
   --scan-sky: #e2e6ec;
   /* the three points that steer the robot (the first screen's stack and scene; the method's paths) */
   --root: #76c043; --lwrist: #22b2b8; --rwrist: #ec5747; --rose: #ef9183;
-  /* the dataset map's classes take the colours above first (datamap.js says which class wears which); these three
-     are its own, for the classes beyond them: a magenta, the harness figure's purple and a near-white */
-  --dm-magenta: #e26ad6; --dm-purple: #b892f6; --dm-white: #e3e6ea;
+  /* the dataset map's classes take the colours above first (datamap.js says which class wears which); these four
+     are its own, for the classes beyond them: a magenta, the harness figure's purple, a near-white and a mint */
+  --dm-magenta: #e26ad6; --dm-purple: #b892f6; --dm-white: #e3e6ea; --dm-mint: #5fdcb0;
   /* only the 3D scenes need these: the studio floor and its grid lines (as painted: under the scene's lights the
      floor shows a shade lighter than the stage, and the fog takes it into the stage at its edge), grasp candidates
      and the ones dropped, the object's path, furniture, bodies and objects, the cards under step 5's grid, the robot

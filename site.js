@@ -1,5 +1,6 @@
 // The project page's chrome and below-the-fold controls: the top navigation bar (mobile drawer and active section),
-// the result tabs, the visual data's tabs and tiles, and the citation's Copy button.
+// the overview's tabs and its click-to-load video, the result tabs, the visual data's tabs and tiles, and the
+// citation's Copy button.
 // (The first screen's 3D scene is hero.js, the method section method.js, the results' 3D viewer viewer.js.)
 (() => {
   const $ = (root, sel) => root.querySelector(sel);
@@ -196,8 +197,42 @@
     });
   }
 
-  // ---- the video under the abstract: the still is a link to YouTube; a click puts YouTube's player in its place, so
-  // nothing is fetched from YouTube before. A click with a modifier key (a new tab, a new window) still follows the link
+  // ---- the overview's two tabs, Video (first) and Abstract: a click, or the arrow keys, Home and End on the focused
+  // tab, show its panel and hide the other. A link to #video or #abstract (the header's Video, the title's Video
+  // button, an address) opens its tab before the page jumps there. Leaving Video pauses the player, if it plays: the
+  // embed takes commands by postMessage (enablejsapi=1), so it keeps its place for when the visitor comes back
+  const ovTabs = [...document.querySelectorAll(".ov-tabs [role=tab]")];
+  const showOv = (tab, focus) => {
+    for (const t of ovTabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (!on && !panel.hidden) panel.querySelector(".ytv-frame")?.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "https://www.youtube-nocookie.com");
+      panel.hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  const ovTabFor = (hash) => ovTabs.find((t) => `#${t.getAttribute("aria-controls")}` === hash);
+  if (ovTabs.length) {
+    showOv(ovTabFor(location.hash) || ovTabs[0]);
+    for (const t of ovTabs) {
+      t.addEventListener("click", () => showOv(t));
+      t.addEventListener("keydown", (e) => {
+        const i = ovTabs.indexOf(t), n = ovTabs.length;
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        showOv(ovTabs[j % n], true);
+      });
+    }
+    for (const a of document.querySelectorAll("a[href='#video'], a[href='#abstract']")) a.addEventListener("click", () => showOv(ovTabFor(a.hash)));
+    addEventListener("hashchange", () => { const t = ovTabFor(location.hash); if (t) showOv(t); });
+  }
+
+  // ---- the Video tab: the still is a link to YouTube; a click puts YouTube's player in its place, so nothing is
+  // fetched from YouTube before. A click with a modifier key (a new tab, a new window) still follows the link
   const face = $(document, ".ytv-face");
   if (face) face.addEventListener("click", (e) => {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

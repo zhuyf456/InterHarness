@@ -36,7 +36,7 @@
   <a class="nav-brand" href="#top" aria-label="InterHarness — back to top"><b>Inter</b>Harness</a>
   <nav class="desktop-nav" aria-label="Main navigation">
     <a href="#stack">Stack</a>
-    <a href="#overview">Abstract</a>
+    <a href="#overview">Overview</a>
     <a href="#harness">Harness</a>
     <a href="#synth">Method</a>
     <a href="#results">Gallery</a>
@@ -44,7 +44,7 @@
     <a href="#datamap">Data map</a>
   </nav>
   <div class="header-actions">
-    <!-- the video stays on the page (under the abstract), so a play triangle where Paper has its arrow -->
+    <!-- the video stays on the page (the Overview's Video tab), so a play triangle where Paper has its arrow -->
     <a class="nav-cta nav-video" href="#video">Video <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.2 8z" fill="currentColor"/></svg></a>
     <a class="nav-cta" href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
@@ -54,7 +54,7 @@
 </header>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
   <a href="#stack">Stack</a>
-  <a href="#overview">Abstract</a>
+  <a href="#overview">Overview</a>
   <a href="#harness">Harness</a>
   <a href="#synth">Method</a>
   <a href="#results">Gallery</a>
@@ -164,13 +164,31 @@
   </div>
 </section>
 
-<!-- the abstract and three numbers, as in the InterHarness paper (2026-12-06; its two figures were taken off again),
-     and under them the video -->
+<!-- the overview (since 2026-12-15): two tabs, as in AdaPT's Overview. Video (the one shown first) is the film on
+     YouTube; Abstract is the abstract and three numbers, as in the InterHarness paper (2026-12-06). site.js switches
+     them (arrow keys too) and opens the one a link or the address names (#video, #abstract) -->
 <section class="overview" id="overview">
   <div class="wide">
-    <div class="about">
+    <h2><span class="sec-num">01 /</span> Overview</h2>
+    <div class="ov-tabs" role="tablist" aria-label="Overview">
+      <button type="button" role="tab" id="ov-tab-video" aria-selected="true" aria-controls="video" tabindex="0">Video</button>
+      <button type="button" role="tab" id="ov-tab-abstract" aria-selected="false" aria-controls="abstract" tabindex="-1">Abstract</button>
+    </div>
+    <!-- the Video tab, the film (since 2026-12-14): a still and a play button that link to it on YouTube. A click
+         puts YouTube's player in their place (site.js), so nothing is fetched from YouTube before; leaving the tab
+         pauses it. The still is the film's title card (promo_video/interharness_x_cover.png) -->
+    <div class="ytv" id="video" role="tabpanel" aria-labelledby="ov-tab-video">
+      <div class="ytv-box">
+        <a class="ytv-face" href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/9c_f5QGcMO0?autoplay=1&amp;rel=0&amp;enablejsapi=1" aria-label="Play the InterHarness overview video">
+          <img src="media/img/video-poster.webp?v=afde900c" alt="The video's title card: InterHarness, Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation, with the authors and their affiliations, over a dimmed laundry room" width="1600" height="900" loading="lazy" decoding="async">
+          <span class="ytv-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.6v8.8a.4.4 0 0 0 .6.35l7-4.4a.4.4 0 0 0 0-.7l-7-4.4a.4.4 0 0 0-.6.35Z" fill="currentColor"/></svg></span>
+        </a>
+      </div>
+      <p class="ytv-cap"><a href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <!-- the Abstract tab -->
+    <div class="about" id="abstract" role="tabpanel" aria-labelledby="ov-tab-abstract">
       <div class="abstract">
-        <h2><span class="sec-num">01 /</span> Abstract</h2>
         <p>General-purpose humanoid loco-manipulation in human environments demands large-scale, diverse whole-body interaction data with dexterous hand-object contact. Teleoperation demands skilled operators, while motion capture or video retargeted to a robot imposes human contacts on a different body, leaving hands inside objects and feet sliding.</p>
         <p>We present <b class="synth">InterHarness</b>, a simulation harness where a coding agent synthesizes embodiment-native data without task demonstrations by writing programs over a growing skill library. Each skill pairs code-planned kinematic references with physics-validated grasps on the robot's own hand, a sparse whole-body tracker, and executable checks. A vision-language critic reviews rendered rollouts, and the agent turns each critique into a new check, so passing programs scale unattended.</p>
         <p>Our key insight is that <em>composition lowers the cost of diversity</em>: as the library grows, new complex tasks reuse existing skills and accumulated checks, requiring less new code and critique. In one week, the coding agent wrote more than 60 task programs for the G1 and H2 humanoids and SMPL-X, from pick-and-place to mopping three rooms in one 190&nbsp;s rollout, and produced over 70&nbsp;h of checked data. Evaluated on the G1 against UMR-retargeted GRAB and OMOMO, InterHarness reduces hand-object penetration from 30–46% to under 1% of frames and object floating from 10–35% to at most 1% of transport frames, while achieving higher motion diversity. We hope InterHarness lowers the barrier to synthesizing functional dexterous loco-manipulation data, turning a specialized, labor-intensive process into a routine task anyone can accomplish effortlessly.</p>
@@ -180,18 +198,6 @@
         <div><dt>70+&nbsp;h</dt><dd>of checked whole-body dexterous data, synthesized in one week <span class="synth">InterHarness</span></dd></div>
         <div><dt>&lt;1%</dt><dd>hand-object penetration (vs. 30–46% of frames) and ≤1% object floating (vs. 10–35% of transport frames) <span class="synth">GRAB · OMOMO on the G1</span></dd></div>
       </dl>
-    </div>
-    <!-- the film (since 2026-12-14): a still and a play button that link to it on YouTube. A click puts YouTube's
-         player in their place (site.js), so nothing is fetched from YouTube before. The still is the film's title
-         card (promo_video/interharness_x_cover.png) -->
-    <div class="ytv" id="video">
-      <div class="ytv-box">
-        <a class="ytv-face" href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/9c_f5QGcMO0?autoplay=1&amp;rel=0" aria-label="Play the InterHarness overview video">
-          <img src="media/img/video-poster.webp?v=afde900c" alt="The video's title card: InterHarness, Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation, with the authors and their affiliations, over a dimmed laundry room" width="1600" height="900" loading="lazy" decoding="async">
-          <span class="ytv-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3.6v8.8a.4.4 0 0 0 .6.35l7-4.4a.4.4 0 0 0 0-.7l-7-4.4a.4.4 0 0 0-.6.35Z" fill="currentColor"/></svg></span>
-        </a>
-      </div>
-      <p class="ytv-cap"><a href="https://www.youtube.com/watch?v=9c_f5QGcMO0" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a></p>
     </div>
   </div>
 </section>

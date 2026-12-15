@@ -1,8 +1,8 @@
 /* ManipTracker: the project page.
    The first screen is a 3D scene played by the scroll (hero.js), with one caption per chapter, the first of them
-   the title and the authors; then the abstract and three numbers; the method as five steps on one
-   stage that sticks while the page scrolls through them; more results; the rendered egocentric views; the
-   citation. Light on a near-black ground (since 2026-12-07; it was ink on paper before): off-white text, a muted grey
+   the title and the authors; then the overview (the video, or the abstract and three numbers, in two tabs); the
+   method as five steps on one stage that sticks while the page scrolls through them; more results; the rendered
+   egocentric views; the citation. Light on a near-black ground (since 2026-12-07; it was ink on paper before): off-white text, a muted grey
    for what is secondary, thin dark lines, panels a shade lighter than the page with a one-pixel border, and the
    paper's colours brightened for the dark: InterHarness blue, ManipTracker green, Part I gold, Part II orange.
    The 3D scenes that are rooms keep a light ground where the room is cut away (the first screen's sky, the scanned
@@ -354,10 +354,14 @@ p { margin: 0 0 14px; }
 .scrollhint svg { width: 22px; height: 22px; animation: bob 1.6s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 
-/* ---- the abstract, the numbers, the overview figure */
-.overview { padding: 64px 0 40px; }   /* as the results' section: the abstract is the section's first block */
-.about { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; margin: 0 0 44px; align-items: start; }
-.about:last-child { margin-bottom: 0; }   /* no figure under it since 2026-12-06 */
+/* ---- the overview: a heading, two tabs (Video, Abstract; the Gallery's look) and the one panel they show. A link to
+   the section, or to either panel, puts the heading 20 px under the header with the tabs and the panel under it (the
+   panels' scroll margin is the heading's and the tabs' height) */
+.overview { --ov-pad: 64px; --ov-head: calc(clamp(26px, 2.8vw, 36px) * 1.12 + 18px + 38px + 18px); padding: var(--ov-pad) 0 40px; scroll-margin-top: calc(var(--ov-pad) * -1); }
+.ov-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+#video, #abstract { scroll-margin-top: var(--ov-head); }
+.about[hidden], .ytv[hidden] { display: none; }
+.about { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; margin: 0; align-items: start; }
 .abstract p:not(.eyebrow) { color: var(--body); max-width: 74ch; }
 .abstract p:last-child { margin-bottom: 0; }
 .abstract b { font-weight: 800; }
@@ -366,11 +370,11 @@ p { margin: 0 0 14px; }
 .stats dt { font: 800 clamp(34px, 3.4vw, 46px)/1 var(--display); letter-spacing: -0.04em; color: var(--accent); }
 .stats dd { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
 .stats dd span { display: block; font: 500 12px/1.6 var(--mono); letter-spacing: 0; }
-/* the video under the numbers: a 16:9 card with a still and a play button (a link to YouTube) until a click puts
-   YouTube's player in its place (site.js), and under it, on the right, a link to the video on YouTube. Centred, at
-   most 1080 px wide and never taller than the window under the header. (html's scroll-padding-top already clears the
-   header when a link jumps here) */
-.ytv { width: min(100%, 1080px, calc((100svh - var(--nav-h) - 96px) * 16 / 9)); margin: 0 auto; }
+/* the Video tab: a 16:9 card with a still and a play button (a link to YouTube) until a click puts YouTube's player
+   in its place (site.js), and under it, on the right, a link to the video on YouTube. Centred, at most 1080 px wide,
+   and narrow enough that the heading, the tabs, the card and the link fit the window under the header together
+   (the 20 px of html's scroll-padding-top, the heading and the tabs, the link, a little air), but never under 320 px */
+.ytv { width: min(100%, 1080px, max(320px, calc((100svh - var(--nav-h) - 20px - var(--ov-head) - 52px) * 16 / 9))); margin: 0 auto; }
 .ytv-cap { margin: 10px 0 0; text-align: right; font: 600 14px/1.4 var(--display); }
 .ytv-cap a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
 .ytv-cap a:hover { color: var(--accent); }
@@ -398,9 +402,9 @@ p { margin: 0 0 14px; }
 .gallery { padding: 64px 0 72px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .setnote { margin: 0 0 16px; color: var(--muted); font: 500 14px/1.5 var(--display); letter-spacing: -0.005em; min-height: 1.5em; }
-.tabs button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: 700 14.5px/1.2 var(--display); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s; }
-.tabs button:hover { border-color: var(--muted); color: var(--ink); }
-.tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 18%, var(--card)); border-color: var(--accent); color: var(--ink); }
+.tabs button, .ov-tabs button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: 700 14.5px/1.2 var(--display); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+.tabs button:hover, .ov-tabs button:hover { border-color: var(--muted); color: var(--ink); }
+.tabs button[aria-selected="true"], .ov-tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 18%, var(--card)); border-color: var(--accent); color: var(--ink); }
 
 /* the cards: a picture, its caption over a dark gradient, a play mark; four to a row, three below 1200 px, two on a
    phone, and two large ones for a tab of three clips or fewer */
@@ -788,7 +792,7 @@ footer .end { display: flex; align-items: center; justify-content: space-between
   .title::before { content: ""; position: absolute; z-index: -1; inset: -110px -20px -64px; background: linear-gradient(0deg, color-mix(in srgb, var(--bg) 97%, transparent) 0%, color-mix(in srgb, var(--bg) 93%, transparent) 70%, color-mix(in srgb, var(--bg) 0%, transparent) 100%); }
   .title h1 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 8px; }
   .title .subtitle { font-size: 17px; margin-bottom: 8px; }
-  .title .pitch { display: none; }   /* the title carries the authors here; the abstract is one scroll away */
+  .title .pitch { display: none; }   /* the title carries the authors here; the overview is one scroll away */
   .title .authors { font-size: 14px; line-height: 1.5; margin-bottom: 4px; }
   .title .affils { font-size: 11.5px; line-height: 1.5; margin-bottom: 16px; }
   .affils i { display: none; }   /* the lines wrap here, so the affiliations are set apart by space instead of dots */
@@ -798,8 +802,8 @@ footer .end { display: flex; align-items: center; justify-content: space-between
   .scrollhint span { display: none; }
   .links { gap: 8px; }
   .links .pill { padding: 9px 13px; font-size: 14px; }
-  .overview { padding: 40px 0 24px; }
-  .about { grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0 0 28px; }
+  .overview { --ov-pad: 40px; padding-bottom: 24px; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .stats div { padding: 12px; }
   .stats dt { font-size: 28px; }

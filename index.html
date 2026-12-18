@@ -46,9 +46,7 @@
   <div class="header-actions">
     <!-- the video stays on the page (the Overview's Video tab), so a play triangle where Paper has its arrow -->
     <a class="nav-cta nav-video" href="#video">Video <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.2 8z" fill="currentColor"/></svg></a>
-    <!-- the paper is not out yet: Paper is greyed and leads nowhere (no href) until it is; then give it back
-         href="20532_Synthesizing_Whole_Body_.pdf" target="_blank" rel="noopener" and drop is-soon, aria-disabled and title -->
-    <a class="nav-cta is-soon" aria-disabled="true" title="Paper coming soon">Paper <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta" href="InterHarness.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
     </button>
@@ -187,12 +185,12 @@
       <div class="abstract">
         <p>General-purpose humanoid loco-manipulation in human environments demands large-scale, diverse whole-body interaction data with dexterous hand-object contact. Teleoperation demands skilled operators, while motion capture or video retargeted to a robot imposes human contacts on a different body, leaving hands inside objects and feet sliding.</p>
         <p>We present <b class="synth">InterHarness</b>, a simulation harness where a coding agent synthesizes embodiment-native data without task demonstrations by writing programs over a growing skill library. Each skill pairs code-planned kinematic references with physics-validated grasps on the robot's own hand, a sparse whole-body tracker, and executable checks. A vision-language critic reviews rendered rollouts, and the agent turns each critique into a new check, so passing programs scale unattended.</p>
-        <p>Our key insight is that <em>composition lowers the cost of diversity</em>: as the library grows, new complex tasks reuse existing skills and accumulated checks, requiring less new code and critique. In one week, the coding agent wrote more than 60 task programs for the G1 and H2 humanoids and SMPL-X, from pick-and-place to mopping three rooms in one 190&nbsp;s rollout, and produced over 70&nbsp;h of checked data. Evaluated on the G1 against UMR-retargeted GRAB and OMOMO, InterHarness reduces hand-object penetration from 30–46% to under 1% of frames and object floating from 10–35% to at most 1% of transport frames, while achieving higher motion diversity. We hope InterHarness lowers the barrier to synthesizing functional dexterous loco-manipulation data, turning a specialized, labor-intensive process into a routine task anyone can accomplish effortlessly.</p>
+        <p>Our key insight is that <em>composition lowers the cost of diversity</em>: as the library grows, new complex tasks reuse existing skills and accumulated checks, requiring less new code and critique. In one week, the coding agent wrote more than 60 task programs for the G1 and H2 humanoids and SMPL-X, from pick-and-place to mopping three rooms in one 190&nbsp;s rollout, and produced over 70&nbsp;h of checked data on the G1 alone. Evaluated on the G1 and H2 against UMR-retargeted GRAB and OMOMO, InterHarness reduces hand-object penetration from 30–47% to under 1% of frames and object floating from 10–35% to at most 1% of transport frames, while achieving higher motion diversity. We hope InterHarness lowers the barrier to synthesizing functional dexterous loco-manipulation data, turning a specialized, labor-intensive process into a routine task anyone can accomplish effortlessly.</p>
       </div>
       <dl class="stats">
         <div><dt>60+</dt><dd>task programs written by the coding agent, from pick-and-place to mopping three rooms <span class="synth">G1 · H2 · SMPL-X</span></dd></div>
-        <div><dt>70+&nbsp;h</dt><dd>of checked whole-body dexterous data, synthesized in one week <span class="synth">InterHarness</span></dd></div>
-        <div><dt>&lt;1%</dt><dd>hand-object penetration (vs. 30–46% of frames) and ≤1% object floating (vs. 10–35% of transport frames) <span class="synth">GRAB · OMOMO on the G1</span></dd></div>
+        <div><dt>70+&nbsp;h</dt><dd>of checked whole-body dexterous data on the G1 alone, synthesized in one week <span class="synth">InterHarness</span></dd></div>
+        <div><dt>&lt;1%</dt><dd>hand-object penetration (vs. 30–47% of frames) and ≤1% object floating (vs. 10–35% of transport frames) <span class="synth">GRAB · OMOMO on G1 · H2</span></dd></div>
       </dl>
     </div>
   </div>

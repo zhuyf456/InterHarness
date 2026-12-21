@@ -100,13 +100,13 @@ p { margin: 0 0 14px; }
 }
 .nav-brand b { color: var(--accent); font-weight: 800; }
 .nav-brand:hover { opacity: 0.88; }
-.desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.2vw, 30px); }
+.desktop-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
 .desktop-nav a {
   padding: 8px 0; font: 600 15px/1 var(--display); color: var(--body); text-decoration: none; white-space: nowrap;
   transition: color 0.2s;
 }
 .desktop-nav a:hover, .desktop-nav a[aria-current="location"] { color: var(--accent); }
-.header-actions { flex: none; display: flex; align-items: center; gap: 22px; }
+.header-actions { flex: none; display: flex; align-items: center; gap: clamp(14px, 1.8vw, 22px); }
 .nav-cta {
   display: inline-flex; align-items: center; gap: 8px; padding: 8px 0;
   font: 700 14px/1 var(--display); color: var(--ink); text-decoration: none; white-space: nowrap;
@@ -754,11 +754,12 @@ html.vd-open { overflow: hidden; }
 }
 
 /* ---- the citation, the acknowledgments */
+.cite-sec { padding: 0 0 72px; }
 footer { padding: 36px 0 48px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--line); }
 footer p { margin: 0; }
 .cite { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
 .cite-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); font: 500 12px/1.2 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-.cite .copy { font: 700 13px/1 var(--display); letter-spacing: 0; text-transform: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); cursor: pointer; }
+.cite .copy { font: 700 13px/1 var(--display); letter-spacing: 0; text-transform: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
 .cite .copy:hover { border-color: var(--muted); }
 .cite pre { margin: 0; padding: 14px 16px; font: 500 13px/1.6 var(--mono); color: var(--body); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 footer .ack { margin: 18px 0 22px; font-size: 13.5px; max-width: 110ch; }
@@ -811,5 +812,6 @@ footer .end { display: flex; align-items: center; justify-content: space-between
   .ytv-play svg { width: 18px; height: 18px; margin-left: 2px; }
   .figure { padding: 10px; }
   .gallery { padding: 40px 0 48px; }
+  .cite-sec { padding: 0 0 48px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
